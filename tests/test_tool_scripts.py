@@ -59,6 +59,9 @@ class ToolScriptsRun(unittest.TestCase):
     def test_classical_choice_audit(self):
         self._check("classical_choice_audit.py")
 
+    def test_lean_markdown_audit(self):
+        self._check("lean_markdown_audit.py")
+
 
 if __name__ == "__main__":
     unittest.main()
