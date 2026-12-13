@@ -56,7 +56,7 @@ Here \(g\in\mathcal H\), while \(u\in U\) (choose \(a=b=1\), all other UF-026 pa
 \qquad
 (g\circ u\circ g)(z)=z.
 \]
-This conjugate violates \(B+G+I=0\): its coefficients are \(B=1,G=I=0\). Therefore \(gug^{-1}\notin U\), proving non-normality.
+This conjugate violates \(B+G+I=0\): its coefficients are \(B=1\) and \(C=1\), while \(G=I=0\). Therefore \(gug^{-1}\notin U\), proving non-normality.
 
 Consequently the three-dimensional variety-theoretic difference \(\mathcal H/U\) is not a quotient group. A homogeneous-space quotient may still exist, but it is a different question.
 
@@ -142,3 +142,5 @@ Run:
 python3 tools/fold_char2_identity_kernel.py
 ```
 The verifier checks the coefficient equations, the explicit non-normality conjugation, and the derivation bracket producing the extra cubic tangent direction over \(\mathbb F_2\).
+
+That script needs SymPy. `python3 tools/fold_char2_law_check.py` repeats the conjugation over GF(2) with nothing beyond the standard library. It confirms that \(g\) and \(u\) are involutions and that the product is \((0,1,1,0,0,0,0,0,0,0)\) in the coordinates above.
