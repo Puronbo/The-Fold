@@ -144,3 +144,6 @@ Run:
 python3 tools/fold_char2_law_check.py
 ```
 The script reads the formulas printed above as formulas, rebuilds each element as an automorphism of \(k[x,z]/(x^4,z^2)\), and compares them with direct substitution over GF(4). It checks the B multiplication, the B inverse, the representation identity \(\rho(g_1g_2)=\rho(g_1)\rho(g_2)\), and the conjugation action of Section 3. It needs nothing beyond the standard library. The convention above matters here: a product that applied the right factor first would not match these formulas.
+
+
+The results marked Proved in this note are exact.

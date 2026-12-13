@@ -135,3 +135,6 @@ python3 tools/fold_char2_homogeneous_space.py
 The verifier checks the N composition law, inverse, commutator, the homomorphism \(\lambda\), and the section-based quotient coordinates in the truncated polynomial ring over \(\mathbb F_2\).
 
 That script needs SymPy. `python3 tools/fold_char2_law_check.py` repeats the composition law, the inverse, the commutator and the section check by direct substitution, over GF(2) and GF(4), with nothing beyond the standard library. It also prints the conjugate element of UF-037, which is \((0,1,1,0,0,0,0,0,0,0)\): the element \(g\) in that proof sends \(x\) to \(x+xz+x^3\), so both \(B\) and \(C\) are one.
+
+
+The results marked Proved in this note are exact.

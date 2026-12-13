@@ -99,3 +99,6 @@ New open directions:
 2. Classify central extensions of alpha_4 by alpha_2 compatible with the fixed underlying algebra.
 3. Compute fppf torsors for this non-product group scheme.
 4. Search for further non-product Hopf structures and determine whether the total classification is finite or has moduli.
+
+
+The results marked Proved in this note are exact.

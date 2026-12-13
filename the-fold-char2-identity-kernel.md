@@ -144,3 +144,6 @@ python3 tools/fold_char2_identity_kernel.py
 The verifier checks the coefficient equations, the explicit non-normality conjugation, and the derivation bracket producing the extra cubic tangent direction over \(\mathbb F_2\).
 
 That script needs SymPy. `python3 tools/fold_char2_law_check.py` repeats the conjugation over GF(2) with nothing beyond the standard library. It confirms that \(g\) and \(u\) are involutions and that the product is \((0,1,1,0,0,0,0,0,0,0)\) in the coordinates above.
+
+
+The results marked Proved in this note are exact.
