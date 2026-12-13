@@ -52,13 +52,14 @@ theorem rest_state_fixed
     transition, while rest states are fixed. -/
 def holdAtRest (movingStep : MotionState → MotionState)
     (s : MotionState) : MotionState :=
-  if h : s.velocity = 0 then s else movingStep s
+  if s.velocity = 0 then s else movingStep s
 
 /-- The hold-at-rest construction satisfies the stated invariant. -/
 theorem holdAtRest_invariant (movingStep : MotionState → MotionState) :
     RestInvariant (holdAtRest movingStep) := by
   intro s hrest
-  simp [holdAtRest, hrest]
+  have hv : s.velocity = 0 := hrest
+  simp [holdAtRest, hv]
 
 
 /-- Rest can coexist with a changing internal condition or environment. -/
@@ -81,7 +82,7 @@ def DifferentialRest (before after : RestContextState) : Prop :=
 /-- A transition may update only the condition while the kinematic state rests. -/
 def conditionOnlyStep (update : Int → Int) (s : RestContextState) :
     RestContextState :=
-  if h : s.velocity = 0 then
+  if s.velocity = 0 then
     { s with condition := update s.condition }
   else s
 
@@ -90,14 +91,16 @@ theorem conditionOnlyStep_position
     (update : Int → Int) (s : RestContextState)
     (hrest : ContextAtRest s) :
     (conditionOnlyStep update s).position = s.position := by
-  simp [conditionOnlyStep, ContextAtRest, hrest]
+  have hv : s.velocity = 0 := hrest
+  simp [conditionOnlyStep, hv]
 
 /-- The condition-only step preserves zero velocity during rest. -/
 theorem conditionOnlyStep_velocity
     (update : Int → Int) (s : RestContextState)
     (hrest : ContextAtRest s) :
     (conditionOnlyStep update s).velocity = 0 := by
-  simp [conditionOnlyStep, ContextAtRest, hrest]
+  have hv : s.velocity = 0 := hrest
+  simp [conditionOnlyStep, hv]
 
 /-- If the internal condition update differs, differential rest is obtained. -/
 theorem conditionOnlyStep_differentialRest
@@ -105,7 +108,8 @@ theorem conditionOnlyStep_differentialRest
     (hrest : ContextAtRest s)
     (hchange : update s.condition ≠ s.condition) :
     DifferentialRest s (conditionOnlyStep update s) := by
-  simp [DifferentialRest, conditionOnlyStep, ContextAtRest, hrest, hchange]
+  have hv : s.velocity = 0 := hrest
+  simp [DifferentialRest, conditionOnlyStep, hv, hchange, hchange.symm]
 
 /-- The two states can differ while their position and velocity agree. -/
 theorem differentialRest_states_differ
@@ -130,8 +134,8 @@ theorem differentialRest_changes_prediction
       law (update s.condition) ≠ law s.condition) :
     predictedVelocity law (conditionOnlyStep update s) ≠
       predictedVelocity law s := by
-  simp [predictedVelocity, conditionOnlyStep, ContextAtRest, hrest,
-    hprediction]
+  have hv : s.velocity = 0 := hrest
+  simp [predictedVelocity, conditionOnlyStep, hv, hprediction]
 
 
 /-- A rest state whose internal condition has a discrete change rate. -/
@@ -156,7 +160,7 @@ def DifferentialRateRest (before after : RateRestState) : Prop :=
 /-- Advance the condition by its current rate, then update that rate. -/
 def conditionRateStep (nextRate : Int → Int) (s : RateRestState) :
     RateRestState :=
-  if h : s.velocity = 0 then
+  if s.velocity = 0 then
     { s with
       condition := s.condition + s.conditionRate
       conditionRate := nextRate s.conditionRate }
@@ -167,14 +171,16 @@ theorem conditionRateStep_position
     (nextRate : Int → Int) (s : RateRestState)
     (hrest : RateContextAtRest s) :
     (conditionRateStep nextRate s).position = s.position := by
-  simp [conditionRateStep, RateContextAtRest, hrest]
+  have hv : s.velocity = 0 := hrest
+  simp [conditionRateStep, hv]
 
 /-- Rate evolution during rest leaves velocity zero. -/
 theorem conditionRateStep_velocity
     (nextRate : Int → Int) (s : RateRestState)
     (hrest : RateContextAtRest s) :
     (conditionRateStep nextRate s).velocity = 0 := by
-  simp [conditionRateStep, RateContextAtRest, hrest]
+  have hv : s.velocity = 0 := hrest
+  simp [conditionRateStep, hv]
 
 /-- If the internal rate changes, the transition is differential-rate rest. -/
 theorem conditionRateStep_differentialRateRest
@@ -182,8 +188,8 @@ theorem conditionRateStep_differentialRateRest
     (hrest : RateContextAtRest s)
     (hrate : nextRate s.conditionRate ≠ s.conditionRate) :
     DifferentialRateRest s (conditionRateStep nextRate s) := by
-  simp [DifferentialRateRest, conditionRateStep, RateContextAtRest,
-    hrest, hrate]
+  have hv : s.velocity = 0 := hrest
+  simp [DifferentialRateRest, conditionRateStep, hv, hrate, hrate.symm]
 
 /-- Differential-rate rest changes the complete augmented state. -/
 theorem differentialRateRest_states_differ
@@ -193,8 +199,6 @@ theorem differentialRateRest_states_differ
   intro heq
   apply h.2.2.2
   exact congrArg RateRestState.conditionRate heq
-
-end Fold
 
 /-- A rest state with a second discrete derivative of its internal condition. -/
 structure AccelRestState where
@@ -222,7 +226,7 @@ def DifferentialAccelerationRest
 def conditionAccelerationStep
     (nextAcceleration : Int → Int) (s : AccelRestState) :
     AccelRestState :=
-  if h : s.velocity = 0 then
+  if s.velocity = 0 then
     { s with
       condition := s.condition + s.conditionRate
       conditionRate := s.conditionRate + s.conditionAcceleration
@@ -234,14 +238,16 @@ theorem conditionAccelerationStep_position
     (nextAcceleration : Int → Int) (s : AccelRestState)
     (hrest : AccelContextAtRest s) :
     (conditionAccelerationStep nextAcceleration s).position = s.position := by
-  simp [conditionAccelerationStep, AccelContextAtRest, hrest]
+  have hv : s.velocity = 0 := hrest
+  simp [conditionAccelerationStep, hv]
 
 /-- Higher-order internal evolution leaves velocity zero. -/
 theorem conditionAccelerationStep_velocity
     (nextAcceleration : Int → Int) (s : AccelRestState)
     (hrest : AccelContextAtRest s) :
     (conditionAccelerationStep nextAcceleration s).velocity = 0 := by
-  simp [conditionAccelerationStep, AccelContextAtRest, hrest]
+  have hv : s.velocity = 0 := hrest
+  simp [conditionAccelerationStep, hv]
 
 /-- If the acceleration update differs, the transition is
     differential-acceleration rest. -/
@@ -252,8 +258,9 @@ theorem conditionAccelerationStep_differentialAccelerationRest
       nextAcceleration s.conditionAcceleration ≠ s.conditionAcceleration) :
     DifferentialAccelerationRest s
       (conditionAccelerationStep nextAcceleration s) := by
-  simp [DifferentialAccelerationRest, conditionAccelerationStep,
-    AccelContextAtRest, hrest, haccel]
+  have hv : s.velocity = 0 := hrest
+  simp [DifferentialAccelerationRest, conditionAccelerationStep, hv, haccel,
+    haccel.symm]
 
 /-- A change in internal acceleration makes the augmented states distinct. -/
 theorem differentialAccelerationRest_states_differ
@@ -271,6 +278,9 @@ theorem conditionAccelerationStep_rate_changes
     (hnonzero : s.conditionAcceleration ≠ 0) :
     (conditionAccelerationStep nextAcceleration s).conditionRate ≠
       s.conditionRate := by
-  simp [conditionAccelerationStep, AccelContextAtRest, hrest]
-  exact hnonzero
+  have hv : s.velocity = 0 := hrest
+  simp [conditionAccelerationStep, hv]
+  omega
+
+end Fold
 

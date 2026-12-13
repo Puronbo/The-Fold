@@ -19,6 +19,7 @@ import Fold.Problems
 import Fold.Pressure
 import Fold.Examples
 import Fold.Doubling
+import Fold.PrimeEncoding
 import Fold.Complexity.ZeroResidual
 import Fold.Complexity.Completeness
 import Fold.Complexity.Reduction
@@ -304,3 +305,18 @@ import Fold.Complexity.Reduction
 #check Fold.conditionAccelerationStep_differentialAccelerationRest
 #check Fold.differentialAccelerationRest_states_differ
 #check Fold.conditionAccelerationStep_rate_changes
+
+#check Fold.PrimeEncoding.Factor
+#check Fold.PrimeEncoding.decode
+#check Fold.PrimeEncoding.merge
+#check Fold.PrimeEncoding.State
+#check Fold.PrimeEncoding.collapse
+#check Fold.PrimeEncoding.turn
+#check Fold.PrimeEncoding.value
+#check Fold.PrimeEncoding.decode_merge
+#check Fold.PrimeEncoding.collapse_preserves_factors
+#check Fold.PrimeEncoding.collapse_preserves_value
+#check Fold.PrimeEncoding.collapse_zero
+#check Fold.PrimeEncoding.turn_involutive
+#check Fold.PrimeEncoding.turn_preserves_value
+#check Fold.PrimeEncoding.multiply_correct

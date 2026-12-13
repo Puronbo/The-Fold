@@ -268,6 +268,7 @@ author. The CMB enters as a rhyme; the exact physics is standard cosmology. See 
 | the observer as a chart-maker, and why a calendar closes | `the-fold-chart.md` |
 | the arithmetic of the four date labels, and why `τ` and `mod 99` disagree | `the-fold-date-numbers.md` |
 | how few operations preserve a chosen amount of information | `the-fold-minimal-operations.md` |
+| the Fold in machine learning and four other fields | [ml/README.md](ml/README.md) |
 | the interactive models | the nine HTML files |
 
 ## Contents
@@ -339,6 +340,8 @@ author. The CMB enters as a rhyme; the exact physics is standard cosmology. See 
 | `the-fold-date-numbers.md` | follow-up note: the date numbers - the four labels, the block lemma for `mod 99`, the divisor counts `80` and `8`, and what the date does not determine |
 | `the-fold-lean.md` | formal core: the Lean 4 project - involution, quotient, cut, scale, chi, the wheel, the doubling action, and the finite counterexamples |
 | `the-fold-minimal-operations.md` | follow-up note: the minimal operation family - the character lattice, cost as the rank of a kernel, cyclicity as the dividing line, and the fold as the parity |
+| [ml/README.md](ml/README.md) | transfer note: the orbit average as a projection, the zone of each transfer, a measured experiment in machine learning, and the false friend in this field |
+| `DEPLOY.md` | deploy note: what runs on a push, the one-time settings, the local commands, and what each tool needs |
 
 ### Research notes
 
@@ -364,6 +367,19 @@ Open the HTML files directly in a browser — no build step, no dependencies.
 ## Build
 
 ```
+make build      # lake build: the Lean library
+make check      # the gates
+make test       # every test in tests/
+make site       # the static site in site/
+make serve      # serve site/ on http://localhost:8000
+make pdf        # pdflatex, two passes
+```
+
+`make` alone lists every target. `make all` runs the build, the gates, the axiom census, the tests
+and the site in that order. [DEPLOY.md](DEPLOY.md) says what runs on a push, which settings GitHub
+needs once, and what each tool needs.
+
+```
 pdflatex the-fold.tex
 pdflatex the-fold.tex
 ```
@@ -377,6 +393,15 @@ python fold_lint.py zones
 python fold_lint.py selftest
 python fold_lint.py reuse   # note-to-note citations; the notes nothing cites
 ```
+
+`ml/` carries the same rule into machine learning and four other fields, with exact rational
+arithmetic and a ledger that refuses an `exact` claim with no check. `python3 -m ml.fold_ml` prints
+the report, and `python3 -m unittest tests.test_fold_ml` runs its 30 tests.
+
+`proof_audit.py` is the axiom census. It finds every theorem in `Fold/`, asks Lean for its axioms, and
+exits non-zero on `sorryAx`. `Fold/Audit.lean` checks 32 names that were chosen by hand; this checks
+all of them, so a gap cannot live in the part nobody sampled. The last run over 245 theorems found
+none. The workflow `proof-audit.yml` runs it on every branch, together with `check.py`.
 
 `check.py` is the single gate: it runs the structural checks and then the linter. `fold_lint.py` can
 also be run alone. It is the corpus's two transferable habits, mechanized. It checks that every table
@@ -393,25 +418,25 @@ definition is not a claim, so the legend is counted apart rather than inflating 
 counts the **prose attributions**, because that is how most of the corpus actually labels.
 
 ```
-zone map: 13 files with zone tables of 64
+zone map: 13 files with zone tables of 70
      exact           143
      reformulation    10
      rhyme            24
      false friend     15
      the absence       1
-     without tables    51
+     without tables    57
      legend (definitions, not claims)    11
 
-prose attributions: 53 files of 64
-     exact           173
+prose attributions: 56 files of 70
+     exact           186
      reformulation    10
      rhyme            22
      false friend     39
-     total           244
+     total           257
 ```
 
 The tables are the formal layer and cover thirteen files. The prose is where the corpus actually works:
-fifty-three of sixty-four files label their comparisons in the predicative form — a noun phrase
+fifty-six of seventy files label their comparisons in the predicative form — a noun phrase
 then `is exact`, `remains a rhyme`, `is a false friend` — as in "the quotient statement is exact" or
 "`height` is a false friend unless the register is named". The detector is deliberately narrow: it
 skips the maxims ("a rhyme written as a proof"), skips negated rejections ("this is not exact"), reads
@@ -425,22 +450,22 @@ not a result", "a statement about the lattice, not about the probe". That is the
 step short of a label — it says what the claim is *not* without saying which of the four it is.
 
 ```
-status markers (marked by contrast, zone not named): 30 files of 64
-     total            57
+status markers (marked by contrast, zone not named): 33 files of 70
+     total            64
      derivation       20
      about             8
-     proof             6
+     proof            11
      identity          6
      boost             2
-     theorem           6
-     other             9
-     no zone language     9
+     theorem           7
+     other            10
+     no zone language    12
 ```
 
-The objects are the finding. Twenty say "not a derivation", six "not a proof", six "not a theorem",
-and one "not a reduction": thirty-three point at proof. One of those is not a claim — "the Fold is a
+The objects are the finding. Twenty say "not a derivation", eleven "not a proof" and seven "not a
+theorem": thirty-eight point at proof. One of those is not a claim — "the Fold is a
 dictionary, not a proof engine" — and one "not the identity" is a list of what a point is not, so the
-fifty-seven marked sentences carry fifty-five claims, and thirty-two of them say that nothing was proved.
+sixty-four marked sentences carry sixty-two claims, and thirty-eight of them say that nothing was proved.
 That is the corpus's own definition of **reformulation**, yet the word appears as a label twenty times,
 ten in tables and ten in prose. The middle zone is not scarce; it is unnamed, and the corpus says it
 with a contrast instead of a noun.
@@ -449,8 +474,9 @@ The remaining objects do different work. "Not an identity", "not about", "not a 
 in two senses, which is false-friend work rather than a zone; "not a law", "not a model", "not a
 result" separate a description from a mechanism.
 
-With that count the map closes on fifty-five of the sixty-four files: the nine research notes listed
-above carry no zone language at all. The three notes that looked silent in the first two counts —
+With that count the map closes on fifty-eight of the seventy files. Twelve carry no zone language at
+all: the nine research notes listed above, `the-fold-pnp-restricted.md`, `the-fold-prime-afterimage.md`,
+and `DEPLOY.md`, which is a process note and not a claim about the mathematics. The three notes that looked silent in the first two counts —
 `the-fold-closure.md`, `the-fold-division.md`, `the-fold-horizon.md` — mark exactly once each, and each
 mark is the one that matters:
 
