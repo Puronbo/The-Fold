@@ -195,7 +195,7 @@ Only after this foundation is stable should applications be derived. The efficie
 1. verify every algebraic statement in Lean;
 2. distinguish the affine scale map from the involutive fold in the formal API;
 3. add explicit examples and counterexamples;
-4. test which later applications are exact consequences, reformulations, rhymes, or false friends;
+4. test which later applications are exact consequences, reformulations, rhymes, or false friends: calling the scale map a fold is the standing example;
 5. approach computation and learning only after their required structures are stated independently.
 
 The governing discipline is simple: derive each layer from its stated premises, and never let a resemblance substitute for a missing proof.
