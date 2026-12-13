@@ -71,9 +71,11 @@ assert rank_mod(radical_map, 3) == 4
 for p in (2,5,7,11,13):
     assert rank_mod(radical_map, p) == 5
 
-# Characteristic-three kernel generator (-1,0,1,0,1).
-w = sp.Matrix([-1,0,1,0,1])
-assert all((row*w)[0] % 3 == 0 for row in radical_map.tolist())
+# Characteristic-three kernel generator: the trivial character line chi_triv
+# restricted to W, i.e. (0,0,-1,0,1).  This is the extra central direction mod 3.
+w = sp.Matrix([0, 0, -1, 0, 1])
+assert all(sum(row[j] * w[j] for j in range(5)) % 3 == 0
+           for row in radical_map.tolist())
 
 print("UF-031 checks passed.")
 print("D4 relations and integral generator matrices verified.")

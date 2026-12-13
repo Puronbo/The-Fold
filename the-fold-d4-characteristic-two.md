@@ -101,7 +101,7 @@ The characteristic-two representation is nonsemisimple, but its bracket does not
 
 ## Reproducibility
 
-Run `python3 tools/fold_d4_characteristic_two.py`. The verifier checks the integral group relations, reduction of the action, the indecomposable block ranks, the bracket table, equivariance, and the five-dimensional radical rank over \(\mathbb F_2\).
+Run `python3 tools/fold_d4_modular_center.py`. The verifier checks the integral group relations, reduction of the action, the indecomposable block ranks, the bracket table, equivariance, and the five-dimensional radical rank over \(\mathbb F_2\).
 
 ## Open problem UF-032-A
 
