@@ -913,6 +913,17 @@ try:
 except Exception as exc:
     fail(f"char2 frobenius closure: could not run char2_frobenius_closure: {exc}")
 
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import char2_second_frobenius
+
+    if char2_second_frobenius.selftest(verbose=False) != 0:
+        fail("char2 second frobenius: the construction selftest failed")
+    else:
+        ok("char2 second frobenius: the fourth powers, the kernel, and the open equality")
+except Exception as exc:
+    fail(f"char2 second frobenius: could not run char2_second_frobenius: {exc}")
+
 
 # ---------------------------------------------------------------- report
 

@@ -622,13 +622,13 @@ status: frozen
 
 ```seam
 patch: the-fold-char2-second-frobenius-closure
-page: UF-041: the second-Frobenius quotient and a canonical thickening
-zone: unlabelled
+page: UF-041: the second relative Frobenius gives a canonical normal thickening with reduced support N, tangent dimension sixteen, and the proved bound `K` inside `K_2`
+zone: exact
 after: the-fold-char2-frobenius-normal-closure
-transition: OPEN: no sentence links this page to an earlier patch.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: open
+transition: From `the-fold-char2-frobenius-normal-closure.md`: the first-Frobenius candidate left the extension gap open; this page shifts to the second Frobenius, where the fourth-power relations kill the whole nilradical, so the kernel has reduced support N and tangent dimension sixteen and yields the proved bound `K` inside `K_2`, with equality still open.
+evidence: tools/char2_second_frobenius.py, the-fold-char2-second-frobenius-closure.md
+breaks-if: an element of the maximal ideal whose fourth power is nonzero, a first Frobenius that already kills the nilradical, a second-Frobenius kernel with reduced support other than N or tangent dimension other than sixteen, a local length other than 1024, or a claim of `K = K_2` while the note leaves the equality open.
+status: frozen
 ```
 
 ```seam

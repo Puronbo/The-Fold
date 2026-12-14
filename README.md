@@ -526,6 +526,8 @@ python tools/prime_afterimage.py      # the memory path, the afterimage, and the
 python tools/prime_afterimage.py --json
 python tools/char2_frobenius_closure.py   # the UF-040 dimensions, kernel, and open gaps
 python tools/char2_frobenius_closure.py --json
+python tools/char2_second_frobenius.py    # the UF-041 fourth powers, kernel length, and open equality
+python tools/char2_second_frobenius.py --json
 ```
 
 `tools/seams.md` is the transition ledger: one record per note, with the page, the seam sentence, the
@@ -884,6 +886,14 @@ reduced parameters, the sixteen-dimensional tangent space, the five square-zero 
 a smooth five-dimensional Frobenius kernel, and a nonabelian semidirect-product toy on `F2^5`. It also
 checks that the note keeps the extension and minimality gaps open and claims no equality with the
 candidate. It runs twenty-five checks and needs no dependencies beyond the standard library.
+
+`tools/char2_second_frobenius.py` checks `the-fold-char2-second-frobenius-closure.md`. It works in
+`F2[c, d, h]/(c^4, d^2, h^2)`, verifies that `c^2` is nonzero while `c^4` vanishes, and proves the
+second Frobenius kills all 32768 elements of the maximal ideal by checking the fifteen monomial
+generators and the additivity of fourth powers. It also confirms that squaring kills 16384 elements,
+that the second-Frobenius kernel of a smooth five-dimensional quotient has local length
+`4^5 = 1024`, and that the note claims only `K` inside `K_2`. It runs twenty-eight checks and needs no
+dependencies beyond the standard library.
 
 `ml/` carries the same rule into machine learning and four other fields, with exact rational
 arithmetic and a ledger that refuses an `exact` claim with no check. `python3 -m ml.fold_ml` prints
