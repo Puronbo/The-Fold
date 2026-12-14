@@ -383,7 +383,7 @@ The axiom audit is reproducible with `#print axioms` in `Fold/Audit.lean`:
 | `Fold.Dessin.euler_eq_two` | `propext` |
 | `Fold.dessin_passport` | `Quot.sound` |
 | `Fold.dessinMonodromy_group` | `Quot.sound` |
-| `Fold.a1_cone` | `propext`, `Quot.sound` |
+| `Fold.a1_cone` | `propext` |
 | `Fold.a1_fixed` | `propext` |
 | `Fold.a1Chart_chart` | `propext` |
 | `Fold.scale_fix_iff` | `propext`, `Quot.sound` |
