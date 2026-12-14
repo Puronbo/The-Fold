@@ -522,6 +522,8 @@ python tools/seam_sheet.py --json
 python tools/zenodo_record.py         # the external record's manifest and citations
 python tools/zenodo_record.py --json
 python tools/zenodo_record.py --fetch # compare the manifest with the live Zenodo API
+python tools/prime_afterimage.py      # the memory path, the afterimage, and the one-bit selector
+python tools/prime_afterimage.py --json
 ```
 
 `tools/seams.md` is the transition ledger: one record per note, with the page, the seam sentence, the
@@ -866,6 +868,13 @@ hashes, and the exact phrases the citation relies on. The offline selftest check
 arithmetic and that both the README and the void note carry the DOI and title; `--fetch` compares the
 same fields with the live Zenodo API, including a hash of the description, so an edited record is not
 mistaken for the one that was read.
+
+`tools/prime_afterimage.py` checks `the-fold-prime-afterimage.md`. It rebuilds the Ulam placement over
+the first sixty primes, the memory states `M_k`, the prefix and recovery laws, the unweighted and
+weighted afterimages with exact rational decay, the finite-window rule, and the fold quotient with a
+one-bit selector. It also checks that the note keeps the prime labels, the spiral positions, and the
+ordered history as three separate objects, and that it leaves prime-distribution claims outside the
+construction. It runs twenty-seven checks. It needs no dependencies beyond the standard library.
 
 `ml/` carries the same rule into machine learning and four other fields, with exact rational
 arithmetic and a ledger that refuses an `exact` claim with no check. `python3 -m ml.fold_ml` prints

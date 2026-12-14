@@ -891,6 +891,17 @@ try:
 except Exception as exc:
     fail(f"zenodo record: could not run zenodo_record: {exc}")
 
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import prime_afterimage
+
+    if prime_afterimage.selftest(verbose=False) != 0:
+        fail("prime afterimage: the afterimage selftest failed")
+    else:
+        ok("prime afterimage: the memory path, the afterimage, and the selector")
+except Exception as exc:
+    fail(f"prime afterimage: could not run prime_afterimage: {exc}")
+
 
 # ---------------------------------------------------------------- report
 

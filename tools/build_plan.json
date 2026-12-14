@@ -5,10 +5,10 @@
   "cover": "tools/seam_cover.md",
   "counts": {
     "patches": 71,
-    "frozen": 62,
-    "hypothesis": 3,
+    "frozen": 63,
+    "hypothesis": 2,
     "open": 6,
-    "ready": 9
+    "ready": 8
   },
   "gate": [
     {
@@ -3378,8 +3378,8 @@
       "index": 68,
       "patch": "the-fold-prime-afterimage",
       "note": "the-fold-prime-afterimage.md",
-      "status": "hypothesis",
-      "zone": "unlabelled",
+      "status": "frozen",
+      "zone": "reformulation",
       "page": "the prime spiral as afterimage - the primes, the spiral embedding, the fading memory path, and the interpretation kept separate from a law",
       "after": "the-fold-observer",
       "ancestors": [
@@ -3390,10 +3390,13 @@
         "the-fold-observer"
       ],
       "children": [],
-      "evidence": [],
+      "evidence": [
+        "tools/prime_afterimage.py",
+        "the-fold-prime-afterimage.md"
+      ],
       "transition": "From `the-fold-observer.md`: an observation is a window on a process; this page keeps the primes, their spiral placement, and the ordered history as three objects, and calls the retained history an afterimage rather than a law.",
-      "breaks_if": "OPEN: no counterexample registered.",
-      "ready": true
+      "breaks_if": "a memory state whose length differs from its step, a state that is not a prefix of the next, an afterimage that includes the current point under its own convention, a selector that fails to reconstruct a representative, or any claim that the construction proves a prime-distribution law.",
+      "ready": false
     },
     {
       "index": 69,

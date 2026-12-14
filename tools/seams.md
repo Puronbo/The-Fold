@@ -766,12 +766,12 @@ status: frozen
 ```seam
 patch: the-fold-prime-afterimage
 page: the prime spiral as afterimage - the primes, the spiral embedding, the fading memory path, and the interpretation kept separate from a law
-zone: unlabelled
+zone: reformulation
 after: the-fold-observer
 transition: From `the-fold-observer.md`: an observation is a window on a process; this page keeps the primes, their spiral placement, and the ordered history as three objects, and calls the retained history an afterimage rather than a law.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: hypothesis
+evidence: tools/prime_afterimage.py, the-fold-prime-afterimage.md
+breaks-if: a memory state whose length differs from its step, a state that is not a prefix of the next, an afterimage that includes the current point under its own convention, a selector that fails to reconstruct a representative, or any claim that the construction proves a prime-distribution law.
+status: frozen
 ```
 
 ```seam
