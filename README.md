@@ -528,6 +528,8 @@ python tools/char2_frobenius_closure.py   # the UF-040 dimensions, kernel, and o
 python tools/char2_frobenius_closure.py --json
 python tools/char2_second_frobenius.py    # the UF-041 fourth powers, kernel length, and open equality
 python tools/char2_second_frobenius.py --json
+python tools/char2_hopf_ideal_length.py   # the UF-043 fourth-power ideal and candidate rank
+python tools/char2_hopf_ideal_length.py --json
 ```
 
 `tools/seams.md` is the transition ledger: one record per note, with the page, the seam sentence, the
@@ -894,6 +896,14 @@ generators and the additivity of fourth powers. It also confirms that squaring k
 that the second-Frobenius kernel of a smooth five-dimensional quotient has local length
 `4^5 = 1024`, and that the note claims only `K` inside `K_2`. It runs twenty-eight checks and needs no
 dependencies beyond the standard library.
+
+`tools/char2_hopf_ideal_length.py` checks `the-fold-char2-second-frobenius-hopf-ideal.md`. It expands
+`(a - 1)^4 = a^4 - 1` over `F2`, counts the `4^5 = 1024` monomials of the quotient ring with
+`a^4 = d^4 = 1` and `b^4 = F^4 = R^4 = 0`, verifies that `a` and `d` are units, and multiplies by the
+sixteen ambient nilpotent monomials to get the candidate rank `16384` over `N`. It also checks that the
+note keeps `K` inside `K_2`, allows the inclusion to be strict, and leaves the minimality problem open.
+The group law and the action `rho` it uses are rechecked by `tools/fold_char2_law_check.py`. It runs
+twenty checks and needs no dependencies beyond the standard library.
 
 `ml/` carries the same rule into machine learning and four other fields, with exact rational
 arithmetic and a ledger that refuses an `exact` claim with no check. `python3 -m ml.fold_ml` prints

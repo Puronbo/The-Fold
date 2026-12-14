@@ -5,10 +5,10 @@
   "cover": "tools/seam_cover.md",
   "counts": {
     "patches": 71,
-    "frozen": 65,
+    "frozen": 66,
     "hypothesis": 2,
-    "open": 4,
-    "ready": 6
+    "open": 3,
+    "ready": 5
   },
   "gate": [
     {
@@ -37,7 +37,7 @@
       "required": true
     }
   ],
-  "next": "the-fold-char2-second-frobenius-hopf-ideal",
+  "next": "the-fold-char2-universal-hopf-ideal",
   "items": [
     {
       "index": 1,
@@ -2741,9 +2741,9 @@
       "index": 59,
       "patch": "the-fold-char2-second-frobenius-hopf-ideal",
       "note": "the-fold-char2-second-frobenius-hopf-ideal.md",
-      "status": "open",
-      "zone": "unlabelled",
-      "page": "UF-043: the explicit Hopf ideal and the size of the second-Frobenius candidate",
+      "status": "frozen",
+      "zone": "exact",
+      "page": "UF-043: the explicit fourth-power Hopf ideal of the second-Frobenius candidate and its rank 16384 over the reduced support N",
       "after": "the-fold-char2-reduced-quotient-law",
       "ancestors": [
         "the-fold-initial",
@@ -2804,10 +2804,14 @@
       "children": [
         "the-fold-char2-universal-hopf-ideal"
       ],
-      "evidence": [],
-      "transition": "OPEN: no sentence links this page to an earlier patch.",
-      "breaks_if": "OPEN: no counterexample registered.",
-      "ready": true
+      "evidence": [
+        "tools/char2_hopf_ideal_length.py",
+        "tools/fold_char2_law_check.py",
+        "the-fold-char2-second-frobenius-hopf-ideal.md"
+      ],
+      "transition": "From `the-fold-char2-second-frobenius-closure.md`: the second-Frobenius kernel is a normal thickening with reduced support N; this page writes its global Hopf ideal as five fourth powers, computes length 1024, and multiplies by the sixteen ambient nilpotent directions to get rank 16384 over N.",
+      "breaks_if": "a fourth-power identity that fails over F2, a quotient ring whose monomial count is not 1024, a unit `a` or `d` that is not invertible, an ambient length other than sixteen, a candidate rank other than 16384, or a claim that the rank settles the minimal normal closure.",
+      "ready": false
     },
     {
       "index": 60,

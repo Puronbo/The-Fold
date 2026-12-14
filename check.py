@@ -924,6 +924,17 @@ try:
 except Exception as exc:
     fail(f"char2 second frobenius: could not run char2_second_frobenius: {exc}")
 
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import char2_hopf_ideal_length
+
+    if char2_hopf_ideal_length.selftest(verbose=False) != 0:
+        fail("char2 hopf ideal length: the ideal selftest failed")
+    else:
+        ok("char2 hopf ideal length: the fourth-power ideal and the candidate rank")
+except Exception as exc:
+    fail(f"char2 hopf ideal length: could not run char2_hopf_ideal_length: {exc}")
+
 
 # ---------------------------------------------------------------- report
 

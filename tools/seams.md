@@ -644,13 +644,13 @@ status: frozen
 
 ```seam
 patch: the-fold-char2-second-frobenius-hopf-ideal
-page: UF-043: the explicit Hopf ideal and the size of the second-Frobenius candidate
-zone: unlabelled
+page: UF-043: the explicit fourth-power Hopf ideal of the second-Frobenius candidate and its rank 16384 over the reduced support N
+zone: exact
 after: the-fold-char2-reduced-quotient-law
-transition: OPEN: no sentence links this page to an earlier patch.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: open
+transition: From `the-fold-char2-second-frobenius-closure.md`: the second-Frobenius kernel is a normal thickening with reduced support N; this page writes its global Hopf ideal as five fourth powers, computes length 1024, and multiplies by the sixteen ambient nilpotent directions to get rank 16384 over N.
+evidence: tools/char2_hopf_ideal_length.py, tools/fold_char2_law_check.py, the-fold-char2-second-frobenius-hopf-ideal.md
+breaks-if: a fourth-power identity that fails over F2, a quotient ring whose monomial count is not 1024, a unit `a` or `d` that is not invertible, an ambient length other than sixteen, a candidate rank other than 16384, or a claim that the rank settles the minimal normal closure.
+status: frozen
 ```
 
 ```seam
