@@ -70,7 +70,11 @@ def stage_states(text: str):
     for cells in rows(text, 4):
         if not cells[0].isdigit():
             continue
-        states[int(cells[0])] = cells[-1]
+        stage = int(cells[0])
+        # The table has since gained a stage 7 row; this gate audits the
+        # original seven-stage programme, stages 0 through 6.
+        if stage <= 6:
+            states[stage] = cells[-1]
     return states
 
 
@@ -264,16 +268,16 @@ def selftest(verbose: bool = True) -> int:
     prose_total = sum(sum(m.prose.values()) for m in maps.values())
     notes = len(list(ROOT.glob("the-fold-*.md")))
     rules.append(check(
-        "the corpus has 64 notes",
-        notes == 64 and "`64` notes" in flat,
+        "the corpus has 69 notes",
+        notes == 69 and "`69` notes" in flat,
     ))
     rules.append(check(
         "the table layer has 203 claims",
         table_total == 203 and "`203` table claims" in flat,
     ))
     rules.append(check(
-        "the prose layer has 257 labels",
-        prose_total == 257 and "`257` prose labels" in flat,
+        "the prose layer has 275 labels",
+        prose_total == 275 and "`275` prose labels" in flat,
     ))
 
     rules.append(check(

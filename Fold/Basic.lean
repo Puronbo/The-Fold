@@ -15,10 +15,10 @@ import Init
 
 /-- A fold on a type `X`: an operation `f` with `f (f x) = x`.
 
-The same structure carries the geometric fold, the navel inversion
-`z ↦ ρ²/z̄` (on the appropriate domain), the conjugation `z ↦ z̄`, and
-the reflection `k ↦ 1/k` on the completed parameter.  What changes
-between instances is the space and the fixed set, not the shape. -/
+This is an abstract algebraic interface only. Geometric reflection,
+complex inversion, conjugation, and parameter inversion can instantiate
+it only after their domains and involution laws are specified and proved.
+Those examples are not consequences of this definition alone. -/
 structure Fold (X : Type) where
   f : X → X
   invol : ∀ x : X, f (f x) = x
@@ -214,5 +214,37 @@ theorem lift_fix (C : Cut F) (q : Chart F) : Fix F (C.lift q) := by
   | _ x => exact C.image_fix x
 
 end Cut
+
+
+/-- If a fold has no fixed points, no cut onto its fixed set can exist. -/
+theorem noCut_of_noFix (F : Fold X) (x : X)
+    (h : ∀ y : X, ¬ Fix F y) : ¬ Nonempty (Cut F) := by
+  intro hC
+  rcases hC with ⟨C⟩
+  exact h (C.p x) (C.image_fix x)
+
+
+/-- Transport a fold across an explicitly specified bijective change of
+coordinates. The inverse laws are hypotheses, so no geometric or
+topological assumptions are hidden in the construction. -/
+def conjugate {Y : Type} (F : Fold X) (e : X → Y) (eInv : Y → X)
+    (leftInv : ∀ x, eInv (e x) = x)
+    (rightInv : ∀ y, e (eInv y) = y) : Fold Y where
+  f := fun y => e (F.f (eInv y))
+  invol := by
+    intro y
+    calc
+      e (F.f (eInv (e (F.f (eInv y))))) =
+          e (F.f (F.f (eInv y))) := by rw [leftInv]
+      _ = e (eInv y) := by rw [F.invol]
+      _ = y := rightInv y
+
+/-- The transported fold is conjugate to the original operation. -/
+theorem conjugate_intertwines {Y : Type} (F : Fold X)
+    (e : X → Y) (eInv : Y → X)
+    (leftInv : ∀ x, eInv (e x) = x)
+    (rightInv : ∀ y, e (eInv y) = y) (x : X) :
+    (conjugate F e eInv leftInv rightInv).f (e x) = e (F.f x) := by
+  simp [conjugate, leftInv]
 
 end Fold

@@ -15,7 +15,7 @@ X={}&x+A x^2+B x^3+C xz+D x^2z+E x^3z,\\
 Z={}&z+G x^3+A xz+I x^2z+J x^3z.
 \end{aligned}
 \]
-Composition of an outer element \((A,B,C,D,E,G,I,J)\) and an inner element \((a,b,c,d,e,g,i,j)\) is
+Write \(pq\) for the composite that applies \(p\) first and \(q\) second, so \(pq=q\circ p\) in function notation. With the outer element \((A,B,C,D,E,G,I,J)\) applied first and the inner element \((a,b,c,d,e,g,i,j)\) applied second, the coordinates of the composite are
 \[
 \begin{aligned}
 A'&=A+a,& B'&=B+b,& C'&=C+c,&D'&=D+d,\\
@@ -133,3 +133,8 @@ Run:
 python3 tools/fold_char2_homogeneous_space.py
 ```
 The verifier checks the N composition law, inverse, commutator, the homomorphism \(\lambda\), and the section-based quotient coordinates in the truncated polynomial ring over \(\mathbb F_2\).
+
+That script needs SymPy. `python3 tools/fold_char2_law_check.py` repeats the composition law, the inverse, the commutator and the section check by direct substitution, over GF(2) and GF(4), with nothing beyond the standard library. It also prints the conjugate element of UF-037, which is \((0,1,1,0,0,0,0,0,0,0)\): the element \(g\) in that proof sends \(x\) to \(x+xz+x^3\), so both \(B\) and \(C\) are one.
+
+
+The results marked Proved in this note are exact.

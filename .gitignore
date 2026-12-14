@@ -17,6 +17,12 @@ Thumbs.db
 # Lean build artifacts
 .lake/
 
+# generated axiom census
+proof-audit.json
+
 # Python bytecode
 __pycache__/
 *.pyc
+
+# built static site
+site/

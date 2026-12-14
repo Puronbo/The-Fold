@@ -49,7 +49,7 @@ counted. Seven definitions, strongest first, with today's readings.
 | prohibition | does it forbid something? | corrugation ≠ mass; a free twist ≠ an unworked twist; the integer line folds but does not double; the real fold is not a branched cover |
 | prompt closure | did a question produce an exact object? | `7` of `7` prompts since the hexagon |
 | redemption | were old rhymes retired? | `0` of `21`; the rhyme share is stable at `31%` |
-| discipline growth | did the gate learn a new kind of error? | `9` rules over `64` notes: `0` |
+| discipline growth | did the gate learn a new kind of error? | `9` rules over `69` notes: `0` |
 
 The citation meter is now runnable:
 
@@ -57,8 +57,8 @@ The citation meter is now runnable:
 python fold_lint.py reuse
 ```
 
-and it prints `387` edges over `65` notes — `5.95` per note — with the notes that nothing cites.
-Seventeen are uncited: the thirteen research notes outside the zone map, and four fold-note orphans.
+and it prints `390` edges over `71` notes — `5.49` per note — with the notes that nothing cites.
+Twenty-one are uncited: the thirteen research notes outside the zone map, and eight other notes.
 The research papers are the newest and cite each other rarely, so their count is expected; what is not
 expected is that **no fold note has yet been written that needed them.**
 
@@ -112,8 +112,8 @@ whether the corpus "feels" valuable, because it cannot be argued with.
 | prompt closure | `7` of `7` |
 | redemption | `0` of `21`, the complement `31%` |
 | prediction | `3π/16 = 0.589` before it is computed |
-| citation count | `387` edges over `65` notes, `5.95` per note |
-| uncited | `17`: thirteen research notes, four fold-note orphans |
+| citation count | `390` edges over `71` notes, `5.49` per note |
+| uncited | `21`: thirteen research notes, eight other notes |
 | sign reuse | `6` inbound, `3` fields |
 | the orphan test | four dependencies named in the theorems ledger |
 

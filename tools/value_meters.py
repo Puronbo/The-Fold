@@ -232,16 +232,16 @@ def selftest(verbose: bool = True) -> int:
     per_note = edges / len(names)
 
     rules.append(check(
-        "the meter reads 387 edges over 65 notes",
-        edges == 387 and len(names) == 65,
+        "the meter reads 390 edges over 71 notes",
+        edges == 390 and len(names) == 71,
     ))
     rules.append(check(
-        "the rate is 5.95 per note",
-        abs(per_note - 5.95) < 5e-3,
+        "the rate is 5.49 per note",
+        abs(per_note - 5.49) < 5e-3,
     ))
     rules.append(check(
-        "seventeen notes are uncited",
-        len(uncited) == 17,
+        "twenty-one notes are uncited",
+        len(uncited) == 21,
     ))
     rules.append(check(
         "thirteen of them are the research notes, and no fold note cites them",
@@ -249,11 +249,15 @@ def selftest(verbose: bool = True) -> int:
         and all(inbound[n] == 0 for n in RESEARCH),
     ))
     rules.append(check(
-        "the other four are fold-note orphans",
+        "the other eight are fold-note orphans",
         fold_uncited == [
+            "DEPLOY.md",
             "the-fold-integer-line.md",
             "the-fold-orifice.md",
+            "the-fold-origin.md",
+            "the-fold-prime-afterimage.md",
             "the-fold-seam.md",
+            "the-fold-synchronization.md",
             "the-fold-value.md",
         ],
     ))
@@ -280,9 +284,9 @@ def selftest(verbose: bool = True) -> int:
     ))
     rules.append(check(
         "the note states the recomputed numbers",
-        "`387` edges over `65` notes" in flat_note
-        and "`5.95` per note" in flat_note
-        and "Seventeen are uncited" in flat_note
+        "`390` edges over `71` notes" in flat_note
+        and "`5.49` per note" in flat_note
+        and "Twenty-one are uncited" in flat_note
         and "`6` inbound, `3` fields" in flat_note,
     ))
 

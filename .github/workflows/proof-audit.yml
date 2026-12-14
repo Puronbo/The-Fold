@@ -1,0 +1,26 @@
+name: Proof audit
+
+# Every theorem, every axiom, on every branch. `Fold/Audit.lean` covers a
+# hand-picked sample; `proof_audit.py` covers the library and fails on
+# `sorryAx`. The corpus gates run here too, so a stale zone map cannot pass.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  axioms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Axiom census of every theorem
+        run: python proof_audit.py --no-build
+      - name: Corpus gates
+        run: python check.py
+      - name: The Fold in machine learning
+        run: python -m unittest tests.test_fold_ml

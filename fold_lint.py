@@ -649,7 +649,8 @@ def default_docs() -> list[Path]:
 
 
 def default_approx() -> list[Path]:
-    return sorted(ROOT.glob("*.py"))
+    paths = sorted(ROOT.glob("*.py")) + sorted((ROOT / "tools").glob("*.py"))
+    return sorted(set(paths))
 
 
 def run_docs(paths: list[Path]) -> list[Finding]:

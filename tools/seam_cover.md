@@ -60,7 +60,12 @@
 
 ## Hypothesis sections
 
-_None._
+- **the zero-residual question - the residual `NP \ P`, the collapse criterion, and what a zero convention still does not prove** - From `the-fold-complexity.md`: `P` and `NP` are classes rather than numbers; this page names the residual `NP \ P` so that `NP = 0` has a set-valued reading, and records that the equivalence decides no lower bound.
+- **the restricted track - 3-colourability on bounded treewidth, the matching dynamic program and verifier, and the unrestricted problem left open** - From `the-fold-np-zero.md`: the residual separates the classes but does not decide them; this page restricts the task to 3-colourability on bounded treewidth and states only the restricted equality `P_1 = NP_1`.
+- **the prime spiral as afterimage - the primes, the spiral embedding, the fading memory path, and the interpretation kept separate from a law** - From `the-fold-observer.md`: an observation is a window on a process; this page keeps the primes, their spiral placement, and the ordered history as three objects, and calls the retained history an afterimage rather than a law.
+- **deployment - the two workflows, the one-time settings, the local commands, and what each tool needs** - From `the-fold-lean.md`: the formal core is checked by a build; this page records the two workflows that run that build and the gate on every push, and the one-time settings they need.
+- **the starting objects - the datum, the scale family, the fold, and the derivation rebuilt without later applications** - From `the-fold-initial.md`: the zero object is the fixed point of a scale; this page rebuilds the same argument from the datum and the scale family, separates the collapse from the involution, and admits no later application as a premise.
+- **synchronized arrival - one destination and one time at unequal rates, the level set, and what the model does not imply** - From `the-fold-origin.md`: the scale family is a one-parameter family of paths; this page fixes one destination and one arrival time and reads "everything arrives at once at different speeds" as a level set of trajectories, with the rate left free.
 
 ## Open seams
 
@@ -80,5 +85,5 @@ _None._
 
 ## Ledger
 
-- patches: 65 (52 frozen, 0 hypothesis, 13 open)
+- patches: 71 (52 frozen, 6 hypothesis, 13 open)
 - roots: 1; components: 1

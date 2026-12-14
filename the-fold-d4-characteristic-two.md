@@ -101,8 +101,11 @@ The characteristic-two representation is nonsemisimple, but its bracket does not
 
 ## Reproducibility
 
-Run `python3 tools/fold_d4_characteristic_two.py`. The verifier checks the integral group relations, reduction of the action, the indecomposable block ranks, the bracket table, equivariance, and the five-dimensional radical rank over \(\mathbb F_2\).
+Run `python3 tools/fold_d4_modular_center.py`. That script needs SymPy. The verifier checks the integral group relations, reduction of the action, the indecomposable block ranks, the bracket table, equivariance, and the five-dimensional radical rank over \(\mathbb F_2\).
 
 ## Open problem UF-032-A
 
 Compute the full automorphism group scheme of the original vertex algebra over \(\mathbb Z\), especially its tangent space and smoothness at characteristic two. The seven-dimensional integral Lie algebra studied here is a specified bracket lattice; it must not be silently identified with the full characteristic-two derivation algebra before that scheme-theoretic calculation is done.
+
+
+The results marked Proved in this note are exact.

@@ -120,7 +120,7 @@ ok(f"Markdown notes: {len(md_files)} checked against the README")
 # ---------------------------------------------------------------- links
 
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
-BACKTICK_RE = re.compile(r"`([A-Za-z0-9._-]+\.(?:md|html|pdf|tex))`")
+BACKTICK_RE = re.compile(r"`([A-Za-z0-9._-]+\.(?:md|html|pdf|tex|py))`")
 
 
 def check_links(path: Path) -> None:
