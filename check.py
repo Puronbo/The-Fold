@@ -902,6 +902,17 @@ try:
 except Exception as exc:
     fail(f"prime afterimage: could not run prime_afterimage: {exc}")
 
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import char2_frobenius_closure
+
+    if char2_frobenius_closure.selftest(verbose=False) != 0:
+        fail("char2 frobenius closure: the candidate selftest failed")
+    else:
+        ok("char2 frobenius closure: the dimensions, the kernel, and the stated gaps")
+except Exception as exc:
+    fail(f"char2 frobenius closure: could not run char2_frobenius_closure: {exc}")
+
 
 # ---------------------------------------------------------------- report
 

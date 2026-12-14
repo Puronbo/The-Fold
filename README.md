@@ -524,6 +524,8 @@ python tools/zenodo_record.py --json
 python tools/zenodo_record.py --fetch # compare the manifest with the live Zenodo API
 python tools/prime_afterimage.py      # the memory path, the afterimage, and the one-bit selector
 python tools/prime_afterimage.py --json
+python tools/char2_frobenius_closure.py   # the UF-040 dimensions, kernel, and open gaps
+python tools/char2_frobenius_closure.py --json
 ```
 
 `tools/seams.md` is the transition ledger: one record per note, with the page, the seam sentence, the
@@ -875,6 +877,13 @@ weighted afterimages with exact rational decay, the finite-window rule, and the 
 one-bit selector. It also checks that the note keeps the prime labels, the spiral positions, and the
 ordered history as three separate objects, and that it leaves prime-distribution claims outside the
 construction. It runs twenty-seven checks. It needs no dependencies beyond the standard library.
+
+`tools/char2_frobenius_closure.py` checks `the-fold-char2-frobenius-normal-closure.md`, which is a
+candidate rather than a theorem. It verifies the dimension count `10 + 3 - 8 = 5`, the thirteen
+reduced parameters, the sixteen-dimensional tangent space, the five square-zero local coordinates of
+a smooth five-dimensional Frobenius kernel, and a nonabelian semidirect-product toy on `F2^5`. It also
+checks that the note keeps the extension and minimality gaps open and claims no equality with the
+candidate. It runs twenty-five checks and needs no dependencies beyond the standard library.
 
 `ml/` carries the same rule into machine learning and four other fields, with exact rational
 arithmetic and a ledger that refuses an `exact` claim with no check. `python3 -m ml.fold_ml` prints

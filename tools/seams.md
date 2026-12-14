@@ -611,13 +611,13 @@ status: frozen
 
 ```seam
 patch: the-fold-char2-frobenius-normal-closure
-page: UF-040: the Frobenius-kernel candidate for the infinitesimal normal closure
-zone: unlabelled
+page: UF-040: the normal closure read as a first-Frobenius preimage, stated as a candidate with its extension and minimality gaps
+zone: reformulation
 after: the-fold-char2-homogeneous-space
-transition: OPEN: no sentence links this page to an earlier patch.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: open
+transition: From `the-fold-char2-homogeneous-space.md`: the reduced quotient `Q = A_red/N` is five-dimensional; this page re-reads the eight-dimensional normal closure as the reduced part of a first-Frobenius preimage, changing the register from dimension count to kernel description while leaving the extension to the full scheme and the minimality of the thickening open.
+evidence: tools/char2_frobenius_closure.py, the-fold-char2-frobenius-normal-closure.md
+breaks-if: a quotient dimension other than five, a first-Frobenius kernel with anything other than five square-zero local coordinates, a tangent space other than sixteen, a semidirect-product toy that is not associative, or a proof that claims the candidate while the extension or minimality gap is still open.
+status: frozen
 ```
 
 ```seam
