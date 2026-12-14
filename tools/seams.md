@@ -579,34 +579,34 @@ status: frozen
 ```seam
 patch: the-fold-d4-characteristic-two
 page: UF-032: the characteristic-two D4 module and bracket
-zone: unlabelled
+zone: exact
 after: the-fold-seam
-transition: OPEN: no sentence links this page to an earlier patch.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: open
+transition: From `the-fold-seam.md`: a branch may attach without pretending the whole is proved; this page takes the integral D4 action and two-step bracket of the characteristic-zero branch, reduces both modulo two, and records that the action factors through `C2` while the bracket keeps a two-dimensional image.
+evidence: tools/fold_d4_modular_center.py, the-fold-d4-characteristic-two.md
+breaks-if: a D4 action that does not reduce to `C2` over `F2`, a module decomposition other than `3J2 + J1`, a bracket table with any fifth nonzero entry, a bracket that fails alternation or equivariance, or a radical rank other than five in characteristic two.
+status: frozen
 ```
 
 ```seam
 patch: the-fold-char2-identity-kernel
 page: UF-037: the identity-linear kernel and its normal closure
-zone: unlabelled
+zone: exact
 after: the-fold-d4-characteristic-two
-transition: OPEN: no sentence links this page to an earlier patch.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: open
+transition: From `the-fold-d4-characteristic-two.md`: the characteristic-two reduction is nonsemisimple but keeps its bracket image; this page reduces the integral UF-026 family modulo two, identifies the identity-linear kernel with `A^10`, cuts out the seven-dimensional flat subgroup by three linear equations, and proves that subgroup is not normal.
+evidence: tools/fold_char2_identity_kernel.py, tools/fold_char2_law_check.py, the-fold-char2-identity-kernel.md
+breaks-if: a kernel of dimension other than ten, flat-subgroup equations other than `F = 0`, `H = A`, `B + G + I = 0`, a `U` normal in `H`, a normal closure of dimension other than eight, or a quotient `H/N` other than `G_a^2`.
+status: frozen
 ```
 
 ```seam
 patch: the-fold-char2-homogeneous-space
 page: UF-038: the homogeneous space `H/U` and the class-two normal closure
-zone: unlabelled
+zone: exact
 after: the-fold-char2-identity-kernel
-transition: OPEN: no sentence links this page to an earlier patch.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: open
+transition: From `the-fold-char2-identity-kernel.md`: `U` is a seven-dimensional subgroup that is not normal in `H` but lies in an eight-dimensional normal closure `N`; this page computes the `N` composition law and proves `N/U` is the additive line, `Z(N) = [N,N] = G_a^2`, and `H/U` is an affine three-space.
+evidence: tools/fold_char2_homogeneous_space.py, tools/fold_char2_law_check.py, the-fold-char2-homogeneous-space.md
+breaks-if: a composition law whose `lambda = B + G + I` fails to be a homomorphism, an `N/U` other than `G_a`, a center or derived group other than `G_a^2`, a nilpotency class other than two, or quotient coordinates that do not make `H/U` an affine three-space.
+status: frozen
 ```
 
 ```seam
@@ -634,12 +634,12 @@ status: open
 ```seam
 patch: the-fold-char2-reduced-quotient-law
 page: UF-042: the explicit five-dimensional reduced quotient
-zone: unlabelled
+zone: exact
 after: the-fold-char2-second-frobenius-closure
-transition: OPEN: no sentence links this page to an earlier patch.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: open
+transition: From `the-fold-char2-second-frobenius-closure.md`: the quotient `Q = A_red/N` is five-dimensional; this page computes it explicitly, gives the `B` group law and action on `H/N`, and records the semidirect-product law of `Q` and its consequence for UF-041.
+evidence: tools/fold_char2_law_check.py, the-fold-char2-reduced-quotient-law.md
+breaks-if: a `B` group law other than `(a1 a2, a2 b1 + b2 d1, d1 d2)`, an `H/N` coordinate law that disagrees, a reduced quotient of dimension other than five, or a semidirect-product law that fails on a tested pair.
+status: frozen
 ```
 
 ```seam
@@ -669,10 +669,10 @@ patch: the-fold-char2-fourteen-coordinate-conjugation-test
 page: UF-055: the fourteen-coordinate conjugation audit and an exact cubic test
 zone: exact
 after: the-fold-char2-universal-hopf-ideal
-transition: OPEN: no sentence links this page to an earlier patch.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: open
+transition: From `the-fold-char2-universal-hopf-ideal.md`: the normal closure is characterized inside the full automorphism Hopf algebra; this page fixes that automorphism's target coordinates, counts fourteen nonconstant functions plus two constants, and runs the cubic-translation conjugation test exactly.
+evidence: tools/fold_char2_conjugation_audit.py, the-fold-char2-fourteen-coordinate-conjugation-test.md
+breaks-if: a target-coordinate count other than fourteen nonconstant functions plus two constants, a nilpotent subset other than `{c, d0, h}`, a binomial identity other than `(x + c)^3 = x^3 + c x^2 + c^2 x + c^3`, or a cubic-translation conjugation that fails.
+status: frozen
 ```
 
 ```seam
@@ -680,21 +680,21 @@ patch: the-fold-char2-full-affine-ch-coefficient
 page: UF-060: the full determinant-open affine `ch` coefficient
 zone: exact
 after: the-fold-char2-fourteen-coordinate-conjugation-test
-transition: OPEN: no sentence links this page to an earlier patch.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: open
+transition: From `the-fold-char2-fourteen-coordinate-conjugation-test.md`: the conjugation audit fixes the sixteen target coordinates; this page composes the full affine family with the flat subgroup, derives the determinant-open `ch` coefficient, and specializes it to the degeneracy locus and the first-order nilpotent map.
+evidence: tools/fold_char2_conjugation_audit.py, the-fold-char2-full-affine-ch-coefficient.md
+breaks-if: a determinant inverse identity other than `(r t + b h r^2 t^2)(a i + b h) = 1`, a composition law that fails on substitution, a degeneracy locus that does not make the mixed direction vanish, or a first-order rank minor other than `A^2 a t C`.
+status: frozen
 ```
 
 ```seam
 patch: the-fold-char2-nontrivial-cocycle-hopf-structure
 page: a fifth, non-product Hopf structure on the characteristic-two Fold algebra
-zone: unlabelled
+zone: exact
 after: the-fold-char2-full-affine-ch-coefficient
-transition: OPEN: no sentence links this page to an earlier patch.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: open
+transition: From `the-fold-char2-full-affine-ch-coefficient.md`: the affine coordinates of the algebra `k[x,z]/(x^4,z^2)` are fixed; this page keeps the same algebra and replaces the coproduct on `z` by `z tensor 1 + 1 tensor z + x^2 tensor x^2`, verifying a fifth, non-product Hopf structure.
+evidence: tools/fold_char2_cocycle_hopf.py, the-fold-char2-nontrivial-cocycle-hopf-structure.md
+breaks-if: a coproduct that fails coassociativity, a counit or antipode identity that fails, a primitive subspace of dimension other than two with basis `x, x^2`, or a structure isomorphic to one of the four product Hopf structures.
+status: frozen
 ```
 
 ```seam
@@ -736,9 +736,9 @@ page: synchronized arrival - one destination and one time at unequal rates, the 
 zone: exact
 after: the-fold-origin
 transition: From `the-fold-origin.md`: the scale family is a one-parameter family of paths; this page fixes one destination and one arrival time and reads "everything arrives at once at different speeds" as a level set of trajectories, with the rate left free.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: hypothesis
+evidence: Fold/Synchronization.lean, the-fold-synchronization.md
+breaks-if: a path that misses the destination at time `T`, a one-tick displacement that does not equal the chosen rate, distinct rates that produce the same trajectory, or a claim that the model synchronizes arbitrary systems.
+status: frozen
 ```
 
 ```seam
@@ -747,20 +747,20 @@ page: the zero-residual question - the residual `NP \ P`, the collapse criterion
 zone: exact
 after: the-fold-complexity
 transition: From `the-fold-complexity.md`: `P` and `NP` are classes rather than numbers; this page names the residual `NP \ P` so that `NP = 0` has a set-valued reading, and records that the equivalence decides no lower bound.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: hypothesis
+evidence: Fold/Complexity/ZeroResidual.lean, Fold/Complexity/Completeness.lean, the-fold-np-zero.md
+breaks-if: a residual that is empty while `P != NP`, a nonempty residual with `P = NP`, a collapse criterion that holds without closure of `P` under polynomial-time reductions, or a claim that the equivalence decides the open problem.
+status: frozen
 ```
 
 ```seam
 patch: the-fold-pnp-restricted
 page: the restricted track - 3-colourability on bounded treewidth, the matching dynamic program and verifier, and the unrestricted problem left open
-zone: unlabelled
+zone: exact
 after: the-fold-np-zero
 transition: From `the-fold-np-zero.md`: the residual separates the classes but does not decide them; this page restricts the task to 3-colourability on bounded treewidth and states only the restricted equality `P_1 = NP_1`.
-evidence: none
-breaks-if: OPEN: no counterexample registered.
-status: hypothesis
+evidence: agi/restricted_three_colouring.py, agi/test_restricted_three_colouring.py, the-fold-pnp-restricted.md
+breaks-if: an instance accepted by the verifier but rejected by the dynamic program (or the reverse), a decomposition with a bag of size five, a dynamic program that does not run in polynomial time in the encoding, or any claim of unrestricted `P = NP`.
+status: frozen
 ```
 
 ```seam
