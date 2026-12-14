@@ -467,6 +467,16 @@ formulas. The Nyquist and crystallographic rows restate the sampling note's exac
 row restates the logarithm note's coefficient table. The last two rows separate the Fold's `J` from
 the Jones matrices; they are the check that the rhyme is not mistaken for an identity.
 
+`tools/engineering_scale.py` rebuilds the finite parts: the homothety's distance, angle, and volume laws,
+the three time columns, the square–cube and similarity rows, the closure and the quaternion product, the
+two length penalties, the Nyquist and crystallographic conditions, the visibility and horizon limits, the
+`J` and Jones matrices, and the entropy comparisons. It also checks the thirteen rows of the table. The
+falsifier is a distance that does not scale with `|k|`, an angle that moves, an exponent column that misses
+the length degree, a square–cube stress other than `k`, a Froude/Reynolds/Mach row that fails its formula, a
+closure other than `m = π/α`, a Nyquist bound other than `N > 2m`, an integer `2cos(2π/n)` at `n = 5`, a
+Gaussian cutoff away from `e^{−π²/2}`, a beam exponent away from `2` or `−1`, a `J` that is not a complex
+structure, or a Jones square that is `−I`.
+
 ## What this does and does not say
 
 - It **does** give exact geometric similitude: lengths `k`, areas `k²`, volumes `k³`, angles fixed,

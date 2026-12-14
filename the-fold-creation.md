@@ -414,6 +414,17 @@ Each arrow is a dependency:
 - **observer → return:** the full similarity group is transitive; the orbit space is a single point;
   only constants remain.
 
+Two of these arrows are checked rather than argued. The first is exact: the datum is the unique state
+fixed by every non-identity scale, and `k = 0` collapses the line onto it (`Fold/Scale.lean`: `fix_iff`,
+`datum_fixed`, `scale_collapse`); the scale at `k = 2` is doubling on `Z/n`, whose transient lasts
+`a = v2(n)` steps and leaves the odd part (`tools/first_steps.py`). The point is the `m = 1` case. The
+third is exact in the same way: a fold is defined by its involution (`Fold/Basic.lean`), so the twist
+is the composite of two folds and cannot precede the fold that doubles it.
+
+A counterexample would split the order: a nonzero state fixed by every non-identity scale would put the
+point after the scale, and a twist that is not the composite of two folds would put the fold after the
+twist. Neither exists in the Lean core, and those two arrows are the ones this seam rests on.
+
 ## Time and frequency enter here
 
 | stage | time / frequency |

@@ -95,19 +95,66 @@ the factor `5³`; `20001026` is twice an odd number and ends in `26`, while `200
 keeps a single `5`. Both are squarefree with three prime factors, so both have `8` divisors — for
 different reasons.
 
-## What the date does not determine
+## What can be used
 
-The four labels denote the same date, so the date is invariant under the change of format. The residue
-modulo `99` is invariant too, by the block lemma. The divisor count is not:
+The residue is not merely invariant. It is a checksum with a precise detection profile.
+
+Write the eight-digit label from the right, `n = Σ dᵢ 10ⁱ`, and put
+
+```
+c(n) = E + 10·O  (mod 99),     E = Σ_{i even} dᵢ,   O = Σ_{i odd} dᵢ.
+```
+
+By the block lemma, `c` is unchanged when even-length blocks are permuted, so it survives every
+change of date format. It also detects errors:
+
+- **Single-digit error.** Changing `dᵢ` by `δ ∈ {1, …, 9}` changes `n` by `δ·10ⁱ`. Since
+  `gcd(10, 99) = 1`, `99 ∣ δ·10ⁱ` only if `99 ∣ δ`, impossible for a nonzero digit change. So `c`
+  moves.
+- **Transposition.** Swapping digits `a, b` at positions `i < j`, distance `d = j − i`, changes `n` by
+  `(a − b)·10ⁱ·(10^d − 1)`. If `d` is even then `10^d ≡ 1`, so the change is `0 mod 99` and the swap
+  is invisible. If `d` is odd, write `10^d − 1 = 9·R_d` with `R_d = 1 + 10 + … + 10^{d−1}`; modulo
+  `11` the sum alternates, and `R_d ≡ 1`. So `99` divides the change only if `11 ∣ (a − b)`, which
+  distinct decimal digits cannot satisfy. The swap is detected.
+
+So `c` catches every single-digit mistake and every transposition between positions of opposite
+parity, and it is blind to every same-parity transposition. That is what it reads: a linear
+combination of the two parity sums, not the order inside either class.
+
+The usable form is therefore: store `c` once, reformat the label freely by even-length blocks, and the
+checksum still verifies. It catches a mistyped digit and any opposite-parity transposition; it does
+not catch `10262000 → 10202600`, which swaps two same-parity digits and is still `56`. Nor can it
+resolve the convention: `10/26/2000` and `26/10/2000` have the same `c` by design. It verifies the
+date's digits, not the spelling.
+
+That is what the number theory gives: a format-independent checksum on a fixed-width decimal label.
+The divisor count gives no such thing.
+
+The tool runs the check on any label:
+
+```
+python tools/date_numbers.py 10262000 56     # E = 6, O = 5, c = 56, ok
+python tools/date_numbers.py 10262000 92     # mismatch: computed 56
+```
+
+It reads the digits and takes the width from the label, so the padding has to be fixed before the
+checksum is stored — the unpadded `1202000` is `41`, not `56`.
+
+For this label the four claims of the paragraph above are also compiled: `date_checksum_agrees`,
+`date_checksum_single_digit`, `date_checksum_odd_transposition`, and
+`date_checksum_even_transposition` in `Fold/Arithmetic.lean`.
+
+## What cannot be used
+
+The divisor count is not an invariant. The four labels denote the same date, and
 
 ```
 10262000  τ = 80       20001026  τ = 8
 ```
 
-So "the date determines its divisor count" is false, and "the format determines the number" is false
-in the other direction: the residue is date-level, while `τ` is numeral-level. This is not a defect of
-the date. It is what the two functions read. `mod 99` reads the parity of digit positions, which the
-format preserves. `τ` reads the factorization, which the format changes by moving zeros.
+So "the date determines its divisor count" is false. `τ` reads the factorization, which the format
+changes by moving zeros. The residue, by contrast, is date-level; the divisor count is numeral-level.
+This is not a defect of the date. It is what the two functions read.
 
 The calendar's own exact content is elsewhere: the closure is the least common multiple
 (`146097 = 3³ · 7 · 773` days, and `7 ∣ 146097`), and the leap rule is the fold. Nothing in that
@@ -128,10 +175,12 @@ the chart note is `the-fold-chart.md`.
 
 ## What is missing
 
-**A formal block lemma.** `Fold/Arithmetic.lean` proves the four concrete residues by `decide`, but the
-general statement about permuting even-length blocks is not in Lean: it needs a formalization of
-decimal blocks and their positions. The prose proof above is two lines; the library has the instances,
-not the lemma.
+**A formal block lemma.** `Fold/Arithmetic.lean` now carries the checksum as a function of a digit
+list, proves that the four formats share it (`date_checksum_agrees`), and closes the detection profile
+on this label: every single-digit change moves it, every opposite-parity transposition moves it, every
+same-parity transposition does not. What is not in Lean is the general statement — arbitrary block
+lengths, arbitrary labels. That needs a formalization of decimal blocks and their positions, and the
+prose proof above is two lines while the library has the instances.
 
 **A calendar meaning for `τ`.** None is claimed. The divisor count is a property of the numeral and
 changes under a change of notation that preserves the date, so it cannot be an invariant of the

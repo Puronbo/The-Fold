@@ -228,6 +228,14 @@ The Rindler and Sun-surface numbers are direct evaluations of the stated formula
 the clock note's `T` and `κ`. The two temperature columns in the equivalence table are deliberately
 different observables, and the table is the check that they are not conflated.
 
+`tools/unruh_thermometer.py` rebuilds the finite parts: the Rindler metric and its period, the one-,
+ten-, and hundred-`g` rows, the Sun's horizon and surface temperatures, the detector's detailed balance,
+the equivalence-principle split with its product form, the homothety's divergence, and the four `2π`
+rows. It also checks the fourteen rows of the table. The falsifier is a Euclidean tip ratio other than
+`2π`, a temperature that fails `ħa/(2πck_B)`, a detailed-balance ratio away from `e^{−E/(k_B T)}`, a
+product `T_U (r/r_s)² √f` that leaves `T_H`, a scale map that behaves like a boost, or a `2π` row that
+does not close a full turn.
+
 ## What this does and does not say
 
 - It **does** give the exact Rindler geometry: `ds² = −(aρ/c)²dt² + dρ² + …`, horizon at `ρ = 0`,

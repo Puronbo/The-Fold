@@ -306,6 +306,14 @@ The derivative, contraction, and Einstein–Hilbert rows are exact arithmetic. T
 Lovelock rows are exact in the stated normalization. The `n = 5` row uses `(n−2)(n−3) = 6` and
 `2αk(n−2)(n−3) = 12α`. The Schwarzschild and Smarr rows are the clock note's arithmetic.
 
+`tools/wald_entropy.py` rebuilds the finite parts: the binormal's normalization, the Einstein–Hilbert
+derivative and its contraction, the `f'(R)` factor, the Gauss–Bonnet coefficient in `n = 5` and its
+topological `n = 4` shift, the Lovelock truncation, the Schwarzschild first law, and Smarr. It also checks
+the thirteen rows of the table. The falsifier is a binormal contraction other than `−2`, a derivative
+contraction other than `−1/(8πG)`, an `f(R)` factor other than `f'(R)`, a Gauss–Bonnet coefficient other
+than `1 + 12α/r_+²` in five dimensions, a Lovelock sum that does not stop at `q = floor(n/2)`, a first-law
+ratio away from `1`, or a Smarr quotient away from `M`.
+
 ## What this does and does not say
 
 - It **does** state the Wald entropy `S_Wald = −2π∫(∂L/∂R_{abcd})ε_{ab}ε_{cd}` and its Noether-charge

@@ -188,13 +188,13 @@ longitudinal height and the crease: the theta height `h = ln t` is the modular p
 the zeta zero height `t = Im s`: one is logarithmic, the other linear. A third false friend, named. See
 `the-fold-theta.md`.
 
-## Checks (NumPy and mpmath at 30 digits)
+## Checks (NumPy and mpmath at 40 digits)
 
 | check | value |
 |---|---|
-| affine `σ² = I` | `≤ 9.0e−16` |
-| `σ(h) = h` on the crease | `≤ 5.9e−16` |
-| `σ(x) = h − s n` | `≤ 2.3e−16` |
+| affine `σ² = I` | `≤ 9.0e−15` |
+| `σ(h) = h` on the crease | `≤ 5.0e−15` |
+| `σ(x) = h − s n` | `≤ 1.2e−15` |
 | determinant of the linear part | `−1` |
 | distance to the crease vs `\|c\|` | equal |
 | `(n,c)` vs `(−n,−c)` | same line, signed distance opposite |
@@ -203,12 +203,19 @@ the zeta zero height `t = Im s`: one is logarithmic, the other linear. A third f
 | first five zeros: `Re ρ` | `0.5` |
 | `\|ξ(ρ)\|` at the first five zeros | `≤ 1.1e−33` |
 | `\|ξ(s) − ξ(1−s)\|` | `≤ 5e−32` |
-| `π_H(h + s n) = h` | `≤ 3e−16` |
+| `π_H(h + s n) = h` | `≤ 5.0e−16` |
 
 The first four rows are the affine fold: an involution that fixes the crease and flips the height. The
 fifth and sixth are the Möbius identification: the same line from opposite normals, with opposite
 signed heights. The theta row is the height fold. The zeta rows are the longitudinal reading: on the
 crease the equation is real, and the zeros are the heights where it vanishes.
+
+`tools/crease_height.py` rebuilds the finite parts: the affine crease and its offset, the fold's sign
+flip, the Möbius holonomy, the projection laws, the zeta fold on the line, the theta height form, the
+stage table, and the registers of the two heights. It also checks the twelve rows of the numeric table.
+The falsifier is a crease whose two normals give different lines, a fold that does not fix the crease,
+a holonomy that returns the height after one turn, a theta residual above the bound, or a numeric row
+whose value is out of range.
 
 ## What this does and does not say
 

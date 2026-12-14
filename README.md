@@ -38,9 +38,9 @@ adding a note:
 - **The minimal operation family is a cyclicity test.** Every information costs at most one scale if and
   only if `U(n)` is cyclic; the maximum cost is `rank U(n)`, which is unbounded; the fold fixes the even
   half of the character lattice and never costs zero (`the-fold-minimal-operations.md`).
-- **Reuse, not citation count.** The corpus draws 377 note-to-note edges over 63 notes, 5.98 per note;
-  fifteen notes are cited by nothing, thirteen of them research notes outside the zone map, and the two
-  fold-note orphans are the ones that ask what the exercise is for (`the-fold-value.md`).
+- **Reuse, not citation count.** The corpus draws 387 note-to-note edges over 65 notes, 5.95 per note;
+  seventeen notes are cited by nothing, thirteen of them research notes outside the zone map, and the four
+  fold-note orphans are the integer line, the orifice, the seam sheet, and the value note (`the-fold-value.md`).
 
 **Formal core:** `lake build` compiles a dependency-free Lean 4 library in `Fold/` — the fold as an
 involution, its fixed set and quotient, the observer as a cut, the scale action, doubling's two period
@@ -223,6 +223,7 @@ author. The CMB enters as a rhyme; the exact physics is standard cosmology. See 
 | the whole argument in six pages | `the-fold.pdf` |
 | the lookup by value of `k` or by question | `the-fold-key.md` |
 | the order of creation and the plain-language version | `the-fold-creation.md` |
+| how to build a book patch by patch, with seams | `the-fold-seam.md` |
 | matter as the zero at a scale | `the-fold-matter.md` |
 | the signature of nothing and the fold's split | `the-fold-signature.md` |
 | why the back cannot be seen | `the-fold-occlusion.md` |
@@ -253,6 +254,7 @@ author. The CMB enters as a rhyme; the exact physics is standard cosmology. See 
 | closure as sampling and the horizon window | `the-fold-sampling.md` |
 | the horizon's area and the mode count | `the-fold-area.md` |
 | the horizon's clock and the temperature law | `the-fold-clock.md` |
+| the horizon as a Euclidean cone and the two-sphere at its tip | `the-fold-orifice.md` |
 | the accelerated observer and the Unruh period | `the-fold-unruh.md` |
 | the wedge's entropy and the area law | `the-fold-entanglement.md` |
 | the holographic coefficient and the minimal surface | `the-fold-holography.md` |
@@ -261,7 +263,7 @@ author. The CMB enters as a rhyme; the exact physics is standard cosmology. See 
 | engineering applications and the limits of transfer | `the-fold-engineering.md` |
 | the whole corpus as one loop | `the-fold-loop.md` |
 | the observer as a chart-maker, and why a calendar closes | `the-fold-chart.md` |
-| the arithmetic of the four date labels, and why `τ` and `mod 99` disagree | `the-fold-date-numbers.md` |
+| the arithmetic of the four date labels, and why the divisor count and `mod 99` disagree | `the-fold-date-numbers.md` |
 | how few operations preserve a chosen amount of information | `the-fold-minimal-operations.md` |
 | the interactive models | the nine HTML files |
 
@@ -298,7 +300,7 @@ author. The CMB enters as a rhyme; the exact physics is standard cosmology. See 
 | `the-fold-agi.md` | follow-up note: the gate - premise closure as the criterion, the four-valued type, the stages, and the four adjunctions |
 | `the-fold-value.md` | follow-up note: value - physics as the model supply, seven meters, and the orphan test |
 | `the-fold-theorems.md` | follow-up note: the theorem ledger - twelve theorems read for premise closure, the six that close, and what the five earlier notes actually did |
-| `the-fold-void.md` | follow-up note: the void map - ten physical words, the nearest exact object, the six hosts, the order of the gaps, and the probability row's first move |
+| `the-fold-void.md` | follow-up note: the void map - ten physical words, the nearest exact object, the six hosts, the order of the gaps, the probability row's first move, and one word from outside physics |
 | `the-fold-creation.md` | follow-up note: the order of creation — point, scale, fold, twist, closure, horizon, observer, point; plain-language version and glossary |
 | `the-fold-matter.md` | follow-up note: matter as the zero at a scale; the height law, its exponents, and the mass reading |
 | `the-fold-signature.md` | follow-up note: the signature of zero — inertia, the forced degeneracy, the fold's split, and the ladder by stage |
@@ -319,6 +321,7 @@ author. The CMB enters as a rhyme; the exact physics is standard cosmology. See 
 | `the-fold-sampling.md` | follow-up note: sampling, closure, and the horizon window — Nyquist for `m`-fold patterns, the object/probe lattices, and the causal window |
 | `the-fold-area.md` | follow-up note: the horizon's measure — area not volume, the mode-count exponent, angle versus area, and Bekenstein saturation |
 | `the-fold-clock.md` | follow-up note: the horizon's clock — surface gravity, imaginary time, the `T ∝ 1/k` law, and Smarr |
+| `the-fold-orifice.md` | follow-up note: black holes as imaginary orifices — the Euclidean cone, the period at the tip, the two-sphere, and the Lorentzian horizon's lack of a rim |
 | `the-fold-unruh.md` | follow-up note: the observer's thermometer — Rindler acceleration, the Unruh period, detailed balance, and the homothety-versus-boost distinction |
 | `the-fold-entanglement.md` | follow-up note: the wedge's entropy — the modular Hamiltonian, the area law, the mode-count exponent, and the coefficient caveat |
 | `the-fold-holography.md` | follow-up note: the holographic coefficient - Ryu-Takayanagi, the minimal surface, the coefficient match, and the species relation |
@@ -327,9 +330,10 @@ author. The CMB enters as a rhyme; the exact physics is standard cosmology. See 
 | `the-fold-engineering.md` | follow-up note: engineering - geometric similitude, the square–cube law, crease kinematics, sampling, and the false friends |
 | `the-fold-loop.md` | closing note: the corpus retold as one loop — point, boundary, scale, fold, twist, the cosmic history, the CMB, and the observer |
 | `the-fold-chart.md` | follow-up note: the observer as chart-maker - the chart, the calendar as a quotient of periods, the revision loop, and the horizon detector |
-| `the-fold-date-numbers.md` | follow-up note: the date numbers - the four labels, the block lemma for `mod 99`, the divisor counts `80` and `8`, and what the date does not determine |
+| `the-fold-date-numbers.md` | follow-up note: the date numbers - the four labels, the block lemma for `mod 99`, the checksum it yields, the divisor counts `80` and `8`, and what the date does not determine |
 | `the-fold-lean.md` | formal core: the Lean 4 project - involution, quotient, cut, scale, chi, the wheel, the doubling action, and the finite counterexamples |
 | `the-fold-minimal-operations.md` | follow-up note: the minimal operation family - the character lattice, cost as the rank of a kernel, cyclicity as the dividing line, and the fold as the parity |
+| `the-fold-seam.md` | method note: the seam sheet - patch, page, transition, evidence, counterexample, and the cocycle rule |
 
 ### Research notes
 
@@ -357,19 +361,487 @@ Open the HTML files directly in a browser — no build step, no dependencies.
 ```
 pdflatex the-fold.tex
 pdflatex the-fold.tex
+lake build
 ```
+
+### Lean from a browser
+
+`tools/lean_bridge.py` serves the library over local HTTP, so a browser page — or a model driving one —
+can typecheck snippets against the built `Fold` module:
+
+```
+python tools/lean_bridge.py             # http://127.0.0.1:8787/
+python tools/lean_bridge.py --token t   # open http://127.0.0.1:8787/?token=t
+```
+
+`GET /health` reports the toolchain and `lean --version`; `GET /declarations` lists the names in
+`Fold/`; `POST /check` takes `{"code": "..."}` and returns `ok`, parsed diagnostics and raw output.
+The snippet runs through `lake env lean` in the repository root, and `import Fold` is prepended when
+the snippet has no `import` line. The built-in editor is same-origin; to let a page from another origin
+call the bridge, pass `--allow-origin https://that-origin` (or `*`). By default no CORS header is sent.
+The server binds `127.0.0.1` only. It executes the snippet as Lean, so treat it as local code execution:
+run it on a trusted machine, and pass `--token` if other local users can reach the port.
 
 ## Checks
 
 ```
-python check.py        # 9 HTML models, 6 pages, index, links, tables, lints
+python check.py        # 9 HTML models, 6 pages, index, links, tables, lints, seams
 python fold_lint.py    # docs: zone labels; approx: tolerance-as-equality
 python fold_lint.py zones
 python fold_lint.py selftest
 python fold_lint.py reuse   # note-to-note citations; the notes nothing cites
+python tools/seam_audit.py            # the seam ledger: coverage, evidence, cycles
+python tools/seam_audit.py --strict   # warnings are failures too
+python tools/seam_audit.py --closed   # fails unless every seam is frozen
+python tools/seam_audit.py --assemble # write tools/seam_cover.md
+python tools/seam_audit.py --selftest # nine checks: valid, corrupt, split
+python tools/seam_build.py            # the machine-readable build plan
+python tools/seam_build.py --next     # the next ready work order
+python tools/seam_build.py --next --offset 2   # the third ready patch, for a second worker
+python tools/seam_build.py --sync     # regenerate cover and plan from the ledger
+python tools/seam_build.py --check    # both generated files are current
+python tools/seam_build.py --selftest # six checks on the build scheduler
+python tools/first_steps.py           # exact doubling pushforwards on Z/n
+python tools/first_steps.py --json    # the same run, machine-readable
+python tools/signature_ladder.py      # exact inertia of the four linear parts
+python tools/signature_ladder.py --json
+python tools/height_law.py            # the exponent table, its limits, and the cone
+python tools/height_law.py --json
+python tools/closure_ladder.py        # integer rotations, dihedral orders, lattice survivors
+python tools/closure_ladder.py --json
+python tools/horizon_columns.py       # the two horizon columns and the fixed-mass values
+python tools/horizon_columns.py --json
+python tools/area_measure.py          # null rank, mode exponent, and Bekenstein saturation
+python tools/area_measure.py --json
+python tools/loop_period.py           # the winding of dk/k and the real scale's missing period
+python tools/loop_period.py --json
+python tools/midpoint_law.py          # the midpoint identity, the collapse, and the crease
+python tools/midpoint_law.py --json
+python tools/division_law.py          # division points, the ownership map, and the two evolutions
+python tools/division_law.py --json
+python tools/invariant_ring.py        # the orbit meeting point, the ring, and the cross-ratio
+python tools/invariant_ring.py --json
+python tools/cone_range.py            # the sector formulas, the chart, the overlap, and the fold group
+python tools/cone_range.py --json
+python tools/hexagon_gap.py           # the dihedral group, the pyramid defect, and the Dirac spectrum
+python tools/hexagon_gap.py --json
+python tools/initial_parameters.py    # the root: dimension, datum, and scale, with checks
+python tools/initial_parameters.py --json
+python tools/sign_table.py            # the dihedral characters, the kernels, the gap, and w1
+python tools/sign_table.py --json
+python tools/integer_bend.py          # the bent line, the clock's two bends, and the tent map
+python tools/integer_bend.py --json
+python tools/friction_ledger.py       # the contact laws, the two ledgers, and the spin integrals
+python tools/friction_ledger.py --json
+python tools/crease_network.py        # zeros of Re(z^k), the hexagon, splitting, and the sum rules
+python tools/crease_network.py --json
+python tools/discriminant_ladder.py   # x^2 = t, the A_k parameters, and the collision strata
+python tools/discriminant_ladder.py --json
+python tools/realization_limits.py    # the measured table and the four ceilings
+python tools/realization_limits.py --json
+python tools/premise_gate.py          # premise closure, the four values, the stages, the adjunctions
+python tools/premise_gate.py --json
+python tools/value_meters.py          # completeness, the seven meters, the citation count
+python tools/value_meters.py --json
+python tools/theorem_ledger.py        # the twelve rows, the six that close, and the numbers
+python tools/theorem_ledger.py --json
+python tools/void_map.py              # the ten words, the six hosts, the death split
+python tools/void_map.py --json
+python tools/occlusion.py             # the fold, the projection, the metric, the twist
+python tools/occlusion.py --json
+python tools/zeta_crease.py           # the term, the fold, the zeros, the formula
+python tools/zeta_crease.py --json
+python tools/facet_count.py           # the codimension of each zero
+python tools/facet_count.py --json
+python tools/theta_fold.py            # the modular relation, the Mellin shadow, the exponent 1/2
+python tools/theta_fold.py --json
+python tools/pipeline_zeros.py        # the eight stages, five kinds, two gaps
+python tools/pipeline_zeros.py --json
+python tools/problem_map.py           # the four zones, the finite rows, and the hole field
+python tools/problem_map.py --json
+python tools/categorical_map.py       # the arrow category, Yoneda, duality, looping, and the Fold
+python tools/categorical_map.py --json
+python tools/composition_law.py       # folds add, parameters multiply, and the two conditions
+python tools/composition_law.py --json
+python tools/apex_map.py              # the pencil, the cone family, the orbit, and the null cone
+python tools/apex_map.py --json
+python tools/complexity_map.py        # the projection, the section, the ledgers, and the wall
+python tools/complexity_map.py --json
+python tools/crease_height.py         # the affine crease, the two heights, and the stage table
+python tools/crease_height.py --json
+python tools/afar_shadow.py           # the V, the pleats, the singular line, and the projection
+python tools/afar_shadow.py --json
+python tools/sampling_dual.py         # the alias, the Nyquist bound, the window, and the horizon
+python tools/sampling_dual.py --json
+python tools/clock_law.py             # surface gravity, the Euclidean period, and the k-law
+python tools/clock_law.py --json
+python tools/orifice_cone.py           # the Euclidean cone, the tip, and the null horizon
+python tools/orifice_cone.py --json
+python tools/unruh_thermometer.py     # acceleration, the Unruh period, and the equivalence split
+python tools/unruh_thermometer.py --json
+python tools/wedge_entropy.py         # the wedge, the modular flow, the area law, and the mode count
+python tools/wedge_entropy.py --json
+python tools/holographic_rt.py        # the dimension count, the shared 1/4G_N, and the species scaling
+python tools/holographic_rt.py --json
+python tools/wald_entropy.py         # the Noether charge, the Einstein-Hilbert normalization, and f(R)
+python tools/wald_entropy.py --json
+python tools/log_coefficient.py      # the sign law, the scalar table, and the height
+python tools/log_coefficient.py --json
+python tools/engineering_scale.py    # similitude, the square-cube law, and the closure
+python tools/engineering_scale.py --json
+python tools/chart_loop.py           # the calendar, the chart, and the revision loop
+python tools/chart_loop.py --json
+python tools/seam_sheet.py           # the ledger's fields, root, evidence, and cover counts
+python tools/seam_sheet.py --json
+python tools/zenodo_record.py         # the external record's manifest and citations
+python tools/zenodo_record.py --json
+python tools/zenodo_record.py --fetch # compare the manifest with the live Zenodo API
 ```
 
-`check.py` is the single gate: it runs the structural checks and then the linter. `fold_lint.py` can
+`tools/seams.md` is the transition ledger: one record per note, with the page, the seam sentence, the
+evidence, and the counterexample that would split the patch. `tools/seam_audit.py` checks coverage
+against the README, dead `after` links, cycles, missing evidence, and frozen seams with no falsifier;
+`--assemble` writes the cover in seam order, so the cover is read off the ledger rather than kept as a
+separate artifact. The ledger is rooted at `the-fold-initial.md`, the zero object: the paper attaches
+after it, and the signature branches from it. `the-fold-seam.md` states the method; the ledger is its
+first application.
+
+`tools/seam_build.py` turns that ledger into a build protocol for another model. It emits a stable
+JSON plan (`tools/build_plan.json`, schema `tools/seam_build.schema.json`): every patch in reading
+order, its page, zone, seam, evidence, counterexample, status, and whether it is ready. `--next`
+returns one work order with a plain-text prompt, an acceptance list, and a `--record` command;
+`--next --offset N` hands out a different ready patch, so several workers can take disjoint pages.
+`--record` writes only the named seam block, refuses a ledger that would not validate, and regenerates
+the cover and plan in one step. Both generated files are checked by `check.py`, so a model that edits
+the ledger without syncing fails the gate. A seam is local: a patch may be frozen while an earlier
+one is still a hypothesis, and the plan never pretends the chain is a proof of the whole.
+
+`tools/first_steps.py` runs the finite probability model from `the-fold-lean.md`: the uniform counting
+measure on `Z/n`, pushed through repeated doubling, kept in integers so no rounding enters. For odd
+`n` the measure stays uniform. For `n = 2^a m` with `m` odd, the first `a` steps halve the support and
+double the maximum weight; then the action is a bijection on the odd part, and the distribution is
+uniform on the surviving subgroup with period the multiplicative order of `2` mod `m`. The distance
+that does not depend on the resolution is the one on the odd part: conditioned on the image it is
+exactly zero at every step. Total variation on `Z/n` climbs to `1 - m/n` and is the observer's number,
+not the system's, so the tool reports both and the selftest pins the difference.
+
+`tools/signature_ladder.py` diagonalizes the four linear parts - the zero, the fold, the identity, and
+the point reflection - by exact rational congruence, so the inertias are computed rather than restated.
+The zero is `(0,0,n)`, the fold `(n-1,1,0)`, the two ends `(n,0,0)` and `(0,n,0)`. The scalar signature
+cannot tell the zero from the planar fold; the tool checks that collision too.
+
+`tools/height_law.py` holds the exponent table in one place and checks its arithmetic: `p_A = 2p_h`,
+`p_V = 3p_h`, `p_S = p_A`, `p_T = -p_h`, `p_rho = p_M - p_V`, `p_k* = 0`. It evaluates the homothetic
+ratios exactly, prints the `k -> 0` limits (positive exponents vanish, negative ones diverge, zero
+survives), and checks the 60-degree cone, where `Omega = pi`, `V = pi h^3/3` and
+`A = pi h^2 (1 + sqrt(3)/2)`.
+
+`tools/closure_ladder.py` checks the lattice half of `the-fold-closure.md` with integer matrices. For
+each of the five survivors it builds a `2 x 2` integer rotation, verifies its order by repeated
+multiplication, finds an integer reflection that conjugates it to its inverse, and counts the dihedral
+group by closure; every rotation in that group is also exhibited as a product of two reflections. The
+non-survivors are separated by the trace: a real `2 x 2` rotation has trace in `{-2,-1,0,1,2}`, and
+each trace gives one of `n = 1, 2, 3, 4, 6`. The irrational orbit is a float witness, not the
+structural argument.
+
+`tools/horizon_columns.py` checks the two columns of `the-fold-horizon.md` as exponent pairs in `k`
+and as fixed-mass values. In the homothetic family `M ∝ k`, so `r_H/R` is constant; in the collapse
+`M` is fixed and `R ∝ k`, so the ratio falls as `1/k` and formation is `r_H/R = 1` at `k* = r_s/R`.
+The tool checks `r_H = 2GM/c²`, `A_H = 4πr_H²`, `S = A_H/4ℓ_P²`, `T ∝ 1/M`, `V = 4πR³/3`, and
+`T dS = dM` in both columns, then reproduces the Sun, Earth, and 70 kg water sphere values from the
+formulas.
+
+`tools/area_measure.py` checks the measure of `the-fold-area.md`. The induced form on a null
+hypersurface `x⁰ = x¹` is degenerate with rank `n−2` and signature `(n−2, 0, 1)`, so it has no
+volume form; the rank is the area exponent. The mode count on `S^{n−2}` is a polynomial in `m` of
+degree `n−2`, the same exponent, giving `4, 9, 36, 121` on `S²`. It recomputes the sphere octant
+ratio `1 + √2`, the `a = 1, b = 2` spheroid band ratio `3.391933`, the exterior solid angle `5.061%`
+at `D = 2.281 r`, and the limb value `1/2`; then it verifies `S = S_B` at `R = r_s` for the three
+bodies and that the bound is slack by exactly a factor of two at `2 r_s`.
+
+`tools/loop_period.py` checks the exact algebra behind `the-fold-loop.md`, whose loop is a closure of
+description rather than a physical cycle. On `k = r e^{iθ}`, `dk/k = i dθ`, so `∮ dk/k = 2πi` at
+every radius; the tool samples `r = 0.25, 1, 7` to show the winding does not depend on the radius.
+The residues of `dk/k` are `+1` at `0` and `−1` at `∞`, summing to zero. The real scale `x ↦ kx` has
+no period except `k = 1`; the complexified scale `e^{t+iθ}` returns only in its twist, after `2π`, at
+fixed modulus. The pipeline order is a single eight-stage cycle. The winding is therefore a
+topological number of the description, not a length or an age.
+
+`tools/midpoint_law.py` checks `the-fold-midpoint.md` in rational arithmetic. The midpoint of `P`
+and its image `g_k(P)` is `g_((1+k)/2)(P)`, so the map `m_k` is a scale by `(1+k)/2` with
+determinant `((1+k)/2)^n`; the tool verifies both on a rational grid with zero remainder. The
+determinant vanishes only at `k = -1`, where the map sends every point to the datum. For a
+reflection `σ_H`, the midpoint map is the orthogonal projection onto the crease, of rank `n-1`; the
+tool checks that its image lies in `H`, that `P - σ_H(P)` is the normal component, and that half the
+separation is the distance to `H`. It also checks that the midpoint of any antipodal pair is the
+datum for real and imaginary `k` with `|k| = 1`, and that `k = 1/2` and `k = 2` read the same
+segment from either end.
+
+`tools/division_law.py` checks `the-fold-division.md`, again in rational arithmetic. The general
+division `q_t(P) = (1-t)P + t g_k(P)` is the scale `g_φ` with `φ = 1 - t + tk`, and the tool verifies
+this, `det q_t = φ^n`, on a rational grid. The collapse value `k_t = (t-1)/t` is unique; every
+`k != 1` is owned by `t = 1/(1-k)` and the round trip closes; the pairing `t ↔ 1-t` sends
+`k ↔ 1/k`. The collapse midpoint factor is `1 - 1/(2t)`, so `k = -3` at `t = 1/4` is the one whose
+midpoint map is the fold `g_{-1}`, while `t = 1/2` gives the constant map. The tool also checks the
+two evolutions E1 (`m_k^n = g_{f^n}`) and E2 (`f_n = 1 + (k-1)/2^n`), the composition law
+`m_a · m_b = m_c`, and that a homothety preserves the cross-ratio.
+
+`tools/invariant_ring.py` checks `the-fold-invariants.md` in rational arithmetic. The scaling group
+`{kI}` is orthogonal exactly when `k^2 = 1`, so it meets the fold group only in `{I, -I}`. A
+degree-`d` monomial scales by `k^d`, so only constants are polynomial invariants while `x/y`
+survives; the tool checks both. A scaling multiplies lengths by `k` (relative change `|k-1|`), fixes
+`cos^2`, and keeps or reverses direction by the sign of `k`. A reflection is an isometry, reverses
+its normal component, and fixes `(n·P)^2` and the tangential part. The division family's cross-ratio
+`t(1-s)/(s(1-t))` is independent of `k`, and at the collapse the map is constant so the cross-ratio
+has a zero denominator.
+
+`tools/cone_range.py` checks `the-fold-cone.md` at seven apertures. It re-derives `Ω = 2π(1-cos θ) =
+4π sin²(θ/2)`, `V = (R³/3)Ω`, `A = R²(Ω + π sin θ)`, the ratio `V/A`, the deficit `δ = 2π(1-sin θ)`,
+the mirror `δ(θ) = Ω(90°-θ)` and the meeting at `45°`, and the doubling chart `z(2θ) = 4z(1-z)` with
+`z = Ω/4π`. It checks the overlap `max(0, -cos θ)`, the `5.06% → d = 2.281 r` inversion, and the cap
+recovery. On sampled points it verifies that a fold plane containing the axis fixes the sector, that
+a tilted plane moves it, and that a twist about the axis maps the sector to itself.
+
+`tools/hexagon_gap.py` checks `the-fold-hexagon.md`. It builds `D_6` as pairs `(r^k s^j)` and verifies
+order 12, the `D_3` subgroup of index 2, and `2cos(60°) = 1`. It computes the regular-pyramid defect
+at `n = 6` and shows it tends to the circular deficit only as `n → ∞`, matching the note's four-row
+table. It enumerates `Hom(D_6, Z/2)`, finding four characters with three index-2 kernels, and
+`Hom(D_3, Z/2)`, finding only the determinant. For the honeycomb it verifies `f(K) = 0`, the gradient
+components `−3/2` and `3i/2`, the isotropic coefficient `3/2` (the Euclidean norm is `3√2/2`), and
+the mass gap `2|m|`, while a gauge shift `q → q − A` moves the Dirac point and leaves the spectrum
+gapless.
+
+`tools/initial_parameters.py` records the root building block's parameters and checks them against
+`the-fold-initial.md` and `Fold/Scale.lean`. The minimal data is a dimension `n` and a centre `P0`,
+plus the family parameter `k`. The tool verifies `g_k(P0) = P0` for every `k`, that the datum is the
+only fixed point for `k != 1`, `det g_k = k^n`, `Dg_k = kI` with `Dg_0 = 0` of rank 0, and that the
+annihilators separate the zero map, the neutral element, the point reflection, and the fold. It also
+records the two registers (geometric `R^n`, integral `Z`) and the five near-misses that are not
+parameters.
+
+`tools/sign_table.py` checks `the-fold-sign.md`. It enumerates the characters `χ(r^k s^j) = (−1)^(ak+bj)`
+and confirms the count is `2` for odd `m` and `4` for even `m`, matching the note's `m = 3..8` table. For
+even `m` it verifies the three kernels are `⟨r⟩`, `⟨r², s⟩`, and `⟨r², rs⟩` — the determinant, the
+sublattice bit, and their product — so a second sign label exists exactly when `m` is even, making `m = 6`
+the last crystallographic lattice with two independent signs. For the spectral fold it checks
+`h² = (v²q² + m²)I`, `tr h = 0`, the two bands, the gap `2|m|`, and the touching at `m = 0`; for the sign
+line it checks that a global section exists for monodromy `+1` and not `−1`, while squaring always removes
+the obstruction (`2w₁ = 0`).
+
+`tools/integer_bend.py` checks `the-fold-integer-line.md`. It verifies `h(n) = h(m)` when `n = m` or
+`n + m = 2c`, so an integer crease fixes one number and a half-integer crease pairs every number. On the
+clock it confirms the two canonical bends fix `2` numbers in total for every `n ≥ 2`, that the second
+bend has `ceil(n/2)` orbits, and that `n = 2` degenerates to one map fixing both and one fixing none. It
+also checks that the reflections form one conjugacy class for odd `n` and two for even `n`, that the
+character `(1,0)` exists when `n` is even and reads `+1` / `−1` on the two creases, and that the V is
+unit-speed with turning `π − 2β`. Finally it confirms the tent map is `fold ∘ double` and that doubling,
+not the bend, leaves `ℤ`.
+
+`tools/friction_ledger.py` checks `the-fold-friction.md`. It verifies the plastic law `A = N/p*` with
+`μ = τ/p*` independent of load, the Hertz exponents `a ∝ N^{1/3}` and `A ∝ N^{2/3}`, and the
+exponential-asperity model where both area and load fall as `e^{−d/λ}` so their ratio is constant. It
+confirms that a static contact has zero power with nonzero force, that two overlapping balls meet on a
+codimension-one circle, and that `μ` survives the root's scaling `g_k` because `N`, `A`, and `F` all
+scale by `k²`. For spin it evaluates the integrals `M = (2/3)μNa` on a uniform disc and
+`M = (3π/16)μNa` on a Hertzian one, giving the superlinear `M ∝ N^{4/3}`, and it checks the `√A` and
+`A^{3/2}` scalings.
+
+`tools/crease_network.py` checks `the-fold-crease-network.md`. It verifies that `Re(z^k)` vanishes on
+`2k` rays forming `k` unoriented creases at equal angles `π/k`, that a `k`-fold zero splits into `k`
+simple zeros with total charge `k` and root sum `0`, and that `Re(z⁶)` has creases at
+`15°, 45°, …, 165°`. It confirms the rotation action (`30°` negates, `60°` preserves, `90°` negates),
+the two orbits of three under `60°`, and the `15°` shift onto the gaps. It also checks the sum rules in
+toy models: the argument principle and residues give `3`, Gauss–Bonnet gives `4π` for the cube and
+tetrahedron, Poincaré–Hopf gives `2` and `0`, the Lefschetz index on the circle is `−1`, the Berry
+phase is `πk mod 2π`, the cone charge is `1 − sin θ`, and two hyperplanes meet with codimension two.
+
+`tools/discriminant_ladder.py` checks `the-fold-discriminant.md`. It verifies the real fibre counts of
+`x² = t` (two, one, none), the complex lift `e^{iθ/2}` with monodromy `(−1)ⁿ`, and the deck
+transformation `x ↦ −x`. It confirms that `A_k` has order `k + 1` and `k` parameters, that the `A₂`
+discriminant is the cusp `4a³ + 27b² = 0` with `a = −3t²`, `b = 2t³`, and that a double root of the
+quartic leaves a two-parameter surface. It also checks the collision strata against the nontrivial
+partitions of `n`, their codimension `n − #parts`, and the link `m = 6` ↔ order `6` = `A₅`.
+
+`tools/realization_limits.py` checks `the-fold-realization.md`. It recomputes the measured table: nine
+readings whose count rises from `105` to `154` (`49` in eight reads), each fraction equal to its count
+over its total, a mean of `0.692 ± 0.011`, a slope of `−0.002` inside the spread, and the first seven at
+`0.693 ± 0.010`. It rebuilds each ceiling in a toy: no injection `n + 1 → n`, Cantor's diagonal escaping
+every list, the compactness gap (each finite subset has a finite model, the whole set does not), and the
+undecidability diagonal. It also checks that `ℤ/n` and `D₃` act on themselves with no fixed point under a
+nontrivial element.
+
+`tools/premise_gate.py` checks `the-fold-agi.md`. It verifies that the four-value type is a set of size
+four, that only the top value passes without a named premise, and that two claims sharing a confidence
+but not a value make any decode of the confidence ambiguous. It re-reads the stage-1 ledger (twelve
+theorems at `6 / 3 / 3`), the stage table (`0–2` done, `6` partial, `3–5` not started), and the four
+adjunctions (measure, flow, bath, observer) with distinct survivors. It also rebuilds the measure row's
+`ℤ/n` shadow (uniform weight sums to `1`, doubling well defined), checks the void map's six hosts, and
+recomputes the corpus's `64` notes, `203` table claims and `257` prose labels rather than quoting them.
+
+`tools/value_meters.py` checks `the-fold-value.md`. It verifies completeness in a toy (a satisfiable
+clause set has a model, the contradictory pair has none) and the asymmetry (the at-least theory has the
+natural numbers as a model but no finite one). It reads the four readings of the physics sentence, the
+seven meters in order, and the prompt-closure and redemption fractions. Most of it is recomputation: it
+reruns `fold_lint`'s reuse map for `387` edges over `65` notes (`5.95` per note), the `17` uncited notes
+(thirteen research, four fold notes), and the sign's `6` inbound citations from three field notes, then
+checks that the theorem ledger names the four dependencies.
+
+`tools/theorem_ledger.py` checks `the-fold-theorems.md`. It parses the twelve rows and confirms the
+`6 / 3 / 3` tally, that the six closing rows name a Fold object and the other three name none, then
+rebuilds each number: `2π sin 45° + 2π(1 − sin 45°) = 2π`, `∮ dz/z = 2πi`, Morse `1 + 1 = 2` and
+`1 − 2 + 1 = 0`, the mod-2 Lefschetz congruences, Riemann–Hurwitz, the fold pairing `h(n) = h(2c − n)`,
+Euler homogeneity, Noether's `ι_Xω = 1`, the argument principle's `ord(z³) = 3`, an integer Ward winding,
+the `g_k`-invariant KMS and Carnot ratios, and the optical theorem in partial waves. It also checks the
+dependency table's three dependencies and one decoration.
+
+`tools/void_map.py` checks `the-fold-void.md`. It confirms the ten-word table and the six-host compression
+(the hosts' words cover the ten), the forced order `measure → flow → bath → cut` with
+`measure + flow → inertia`, and the probability row's statuses. It recomputes the doubling pushforward:
+uniform on `ℤ/n` for odd `n`, two-to-one at `0` for even `n`. It also checks the death split `n = 2ᵃm`
+(support `n → m`, `a` bits lost, kernel `2ᵃ`, period `ord_m(2)`), the parity falsifier, the three shared
+words, and the Zenodo manifest's DOI, version, date and licence.
+
+`tools/occlusion.py` checks `the-fold-occlusion.md`. It rebuilds the fold `σ_H`, the projection `π_H`, and
+the metric `Q` for `n = 2, 3, 4`, confirming that the fold is an involution with `det = −1` and trace
+`n − 2`, that the projection is idempotent with rank `n − 1`, and that `Q(σP) = Q(P)` while
+`s(σP) = −s(P)` — the metric is even, the side is odd. It also checks the view's three signs, the twist's
+`det = +1` and `J² = −I`, the Pfaffian, the null horizon's dimension, the `d`-form kernel `n − d`, the
+six operations, and the three residual rows in the note's table.
+
+`tools/zeta_crease.py` checks `the-fold-zeta.md`. It rebuilds the Dirichlet term `n^{-s}` as the Fold's
+complex `k` at height `ln n`, the fold `R(s) = 1 − s̄` with fixed set `Re s = 1/2`, and the two `ξ`
+symmetries. It confirms the first five zeros sit on the line, and the explicit formula at `x = 20`
+approaches `ψ(20) = 19.265658...` as the number of zeros grows (`0.490 → −0.003`). It needs `mpmath`.
+
+`tools/facet_count.py` checks `the-fold-facets.md`. It counts the codimension of each row: the fold's
+crease is codimension one (dimension `n−1`, signature `(n−1,1,0)`), the scale's image is a point
+(codimension `n`, signature `(0,0,n)`), and a zeta zero is codimension two in the plane but codimension
+one on the critical line. It verifies the square's four facets and four vertices and the cube's six and
+eight, each vertex the meeting of `n` facets, and distinguishes a supporting functional (nonnegative,
+zero on its face) from a zero that cuts the interior. It also checks that a linear and a quadratic form
+can both give codimension one.
+
+`tools/theta_fold.py` checks `the-fold-theta.md`. It rebuilds the theta sum, the modular relation
+`ϑ(1/t) = √t ϑ(t)` at the note's four values, the height form `ϑ(e^{−h}) = e^{h/2} ϑ(e^{h})`, and the
+modular exponent `1/2` from the log ratio. It recomputes the Mellin integral from the split formula and
+matches `π^{−s/2}Γ(s/2)ζ(s)`, then checks the reflection `I(s) = I(1−s)` and the exponent and constant
+symmetries. For a general exponent `α` it verifies the axis `Re s = α` and recovers the note's constant
+at `α = 1/2`. It also checks the invariant measure `dt/t` and the heat asymptotics `√t ϑ(t) → 1`. It
+needs `mpmath`.
+
+`tools/pipeline_zeros.py` checks `the-fold-pipeline.md`. It parses the eight-stage table and confirms
+that only the twist and the observer produce no zero, and that the first and last stages are the same
+datum. It rebuilds every equation: the scale's `det(kI) = kⁿ` and collapse at `k = 0`, the fold's
+`rank(σ_H − I) = 1` with fixed dimension `n−1`, the twist's `det(J − I) = 2` and `J² + I = 0`, the
+closure's `cos(2π/m)` values with the zero at `m = 4`, the horizon's null vector and degenerate induced
+form, and the Hodge star's `⋆² = (−1)^{d(n−d)}`. It also re-reads the codimension and degree columns and
+checks the two real equations at the first zeta zero.
+
+`tools/problem_map.py` checks `the-fold-problems.md`. It parses the map's tables and rebuilds the
+finite claims: Simpson's reversal, the tolerance counterexample, contraposition, Monty Hall, the fold
+and Hodge inertias, the hole field's period, the argument principle, the Markoff and Fricke algebra,
+the Joukowski quotient, and the three-fold codimension table. It also checks the map's zone tally and
+that every cited note resolves.
+
+`tools/categorical_map.py` checks `the-fold-categorical.md`. It parses the readings and the two
+tables, verifies the arrow category on a finite category, the Yoneda bijection for a finite presheaf
+category, the finite Stone and Pontryagin dualities, the loop shift on a finite chain complex, and the
+Fold's endomorphism, equalizer, coequalizer, and zero-object claims. It also rebuilds the four rows
+of the note's checks table and confirms that the cited notes resolve.
+
+`tools/composition_law.py` checks `the-fold-composition.md`. It rebuilds the reflection and rotation
+matrices, the quotient fold's fiber counts, the dihedral group and the crystallographic restriction,
+the indicator identity with its symmetric-difference term, and the reciprocal condition with Vieta's
+sum. It also reads the note's readings and mixed-law tables and checks the seven rows of its numeric
+table.
+
+`tools/apex_map.py` checks `the-fold-apex.md`. It rebuilds the reflection and its fixed hyperplane,
+the antipodal quotient, the pencil's intersection and union, the cone family and its aperture
+coordinate, the orbit of one ray under rotations and flips, and the Minkowski null cone with its two
+nappes. It reads the note's phrase and correction tables and checks the eight rows of its numeric
+table. It needs `NumPy`.
+
+`tools/complexity_map.py` checks `the-fold-complexity.md`. It rebuilds the finite projection and the
+relation/section diagram, the two ledger closures, the reversible maps and the null normal, the
+alternating sequence, the wall's counting, and the arithmetic of the SAT and closed-form tables. It
+also checks the P vs NP correction in `the-fold-problems.md`. It needs `NumPy` and `sympy`.
+
+`tools/crease_height.py` checks `the-fold-crease-height.md`. It rebuilds the affine fold and its fixed
+crease, the Möbius holonomy, the projection and section, the zeta fold on the critical line, the theta
+height form, and the stage table. It checks the twelve rows of the numeric table. It needs `NumPy` and
+`mpmath`.
+
+`tools/afar_shadow.py` checks `the-fold-afar.md`. It rebuilds the sheet fold and its quotient, the V's
+angle and length, the triangle wave and its blur, the three readings of the singular set, the scale
+check, Whitney's fold and its fibers, the sphere's apparent contour, the dihedral quotient, the
+1-Lipschitz bound, the random-phase variance, the Airy scaling, the doublet criterion, and the
+homogenized density. It checks the thirty rows of the checks table. It needs `NumPy` and `mpmath`.
+
+`tools/sampling_dual.py` checks `the-fold-sampling.md`. It rebuilds the alias formula and the Nyquist
+threshold, the Gaussian attenuation and the half-sector value, the crystallographic restriction and the
+two lattices, the quasicrystal probe, the sphere's area ratio, the horizon signature, and the retarded
+support. It checks the eight rows of the checks table. It needs `NumPy`.
+
+`tools/clock_law.py` checks `the-fold-clock.md`. It recomputes `r_s`, `κ`, `T`, and `2πc/κ` for Earth,
+the Sun, and a 70 kg sphere; it verifies the constant `T·M`, the Euclidean period, Smarr, the first law
+by finite differences, and the period/area tie. It checks the ten rows of the checks table. It needs no
+dependencies beyond the standard library.
+
+`tools/orifice_cone.py` checks `the-fold-orifice.md`. It rebuilds the cone's circumference ratio and
+deficit, the three bodies' radii, surface gravities, periods, and temperatures, the constant `T·M`, the
+tip's `S²` and its area, the null normal, the tortoise coordinate, the proper distance, the Kruskal
+product, and the two signatures. It checks the fifteen rows of the checks table. It needs no
+dependencies beyond the standard library.
+
+`tools/unruh_thermometer.py` checks `the-fold-unruh.md`. It recomputes the Rindler period and the
+acceleration table, the detector's detailed balance, the Sun's horizon and surface temperatures, the
+equivalence-principle split and its product form, the homothety's divergence, and the four `2π` rows. It
+checks the fourteen rows of the checks table. It needs no dependencies beyond the standard library.
+
+`tools/wedge_entropy.py` checks `the-fold-entanglement.md`. It rebuilds the Rindler wedge and its null
+boundary, the modular flow's period, the Gibbs entropy relation, the area-law exponents, the mode counts
+and their `4π` limit, the sphere's octant ratio, and the coefficient split. It checks the ten rows of the
+checks table. It needs `NumPy`.
+
+`tools/holographic_rt.py` checks `the-fold-holography.md`. It rebuilds the dimension count, the
+codimension-two match, the shared `1/4G_N`, the whole-boundary identification with the horizon, the AdS₃
+central charge and log, the species scaling, and the quantum correction. It checks the nine rows of the
+checks table. It needs no dependencies beyond the standard library.
+
+`tools/wald_entropy.py` checks `the-fold-wald.md`. It rebuilds the binormal's normalization, the
+Einstein–Hilbert derivative and its `A/(4G)` contraction, the `f(R)` factor, the Gauss–Bonnet coefficient
+in `n = 5` and its topological `n = 4` shift, the Lovelock truncation, the Schwarzschild first law, and
+Smarr. It checks the thirteen rows of the checks table. It needs `NumPy`.
+
+`tools/log_coefficient.py` checks `the-fold-logarithm.md`. It rebuilds the power sum, the sign law and the
+four scalar coefficients, the `ln(R/ε)` coefficient, the two- and four-dimensional forms, the
+odd-dimension cancellation, the height's additivity, the theta comparison, and the AdS₃ charge. It checks
+the fourteen rows of the checks table. It needs no dependencies beyond the standard library.
+
+`tools/engineering_scale.py` checks `the-fold-engineering.md`. It rebuilds the homothety's distance and
+volume laws, the three time columns of the exponent table, the square–cube and similarity rows, the
+closure and the quaternion product, the two length penalties, the Nyquist and crystallographic
+conditions, the visibility and horizon limits, the `J` and Jones matrices, and the entropy comparisons.
+It checks the thirteen rows of the checks table. It needs no dependencies beyond the standard library.
+
+`tools/chart_loop.py` checks `the-fold-chart.md`. It rebuilds the Gregorian cycle and its 97 leap days,
+the four date labels and their residues, the chart and its domain, the stable point and the two-cycle, the
+three grades, the three detector signals, and the shared closure, sampling, and lattice conditions. It
+checks the thirteen-row zones table. It needs no dependencies beyond the standard library.
+
+`tools/seam_sheet.py` checks `the-fold-seam.md` against the ledger: the template's fields, the single root,
+every frozen entry's evidence and counterexample, the worked Lean seam, and the generated cover's counts.
+It checks the ledger's structure through `tools/seam_audit.py`. It needs no dependencies beyond the
+standard library.
+
+`tools/zenodo_record.py` holds the identity of the external record cited in `the-fold-void.md`: the
+DOI and concept DOI, version, date, licence, creator, the three file names with their sizes and md5
+hashes, and the exact phrases the citation relies on. The offline selftest checks the manifest's
+arithmetic and that both the README and the void note carry the DOI and title; `--fetch` compares the
+same fields with the live Zenodo API, including a hash of the description, so an edited record is not
+mistaken for the one that was read.
+
+`check.py` is the single gate: it runs the structural checks, the linter, and the seam audit. `fold_lint.py` can
 also be run alone. It is the corpus's two transferable habits, mechanized. It checks that every table
 with a `zone` column uses `exact`, `reformulation`, `rhyme`, or `false friend`; that a `rhyme` row or
 sentence carries no proof claim; and that a prose "false friend" names the claim. On the Python side
@@ -384,25 +856,25 @@ definition is not a claim, so the legend is counted apart rather than inflating 
 counts the **prose attributions**, because that is how most of the corpus actually labels.
 
 ```
-zone map: 13 files with zone tables of 64
-     exact           143
+zone map: 14 files with zone tables of 66
+     exact           149
      reformulation    10
-     rhyme            24
-     false friend     15
+     rhyme            25
+     false friend     18
      the absence       1
-     without tables    51
+     without tables    52
      legend (definitions, not claims)    11
 
-prose attributions: 53 files of 64
-     exact           173
-     reformulation    10
-     rhyme            22
-     false friend     39
-     total           244
+prose attributions: 54 files of 66
+     exact           179
+     reformulation    12
+     rhyme            25
+     false friend     41
+     total           257
 ```
 
-The tables are the formal layer and cover thirteen files. The prose is where the corpus actually works:
-fifty-three of sixty-four files label their comparisons in the predicative form — a noun phrase
+The tables are the formal layer and cover fourteen files. The prose is where the corpus actually works:
+fifty-four of sixty-six files label their comparisons in the predicative form - a noun phrase
 then `is exact`, `remains a rhyme`, `is a false friend` — as in "the quotient statement is exact" or
 "`height` is a false friend unless the register is named". The detector is deliberately narrow: it
 skips the maxims ("a rhyme written as a proof"), skips negated rejections ("this is not exact"), reads
@@ -416,12 +888,12 @@ not a result", "a statement about the lattice, not about the probe". That is the
 step short of a label — it says what the claim is *not* without saying which of the four it is.
 
 ```
-status markers (marked by contrast, zone not named): 30 files of 64
-     total            57
+status markers (marked by contrast, zone not named): 31 files of 66
+     total            58
      derivation       20
      about             8
      proof             6
-     identity          6
+     identity          7
      boost             2
      theorem           6
      other             9
@@ -430,8 +902,8 @@ status markers (marked by contrast, zone not named): 30 files of 64
 
 The objects are the finding. Twenty say "not a derivation", six "not a proof", six "not a theorem",
 and one "not a reduction": thirty-three point at proof. One of those is not a claim — "the Fold is a
-dictionary, not a proof engine" — and one "not the identity" is a list of what a point is not, so the
-fifty-seven marked sentences carry fifty-five claims, and thirty-two of them say that nothing was proved.
+dictionary, not a proof engine" - and one "not the identity" is a list of what a point is not, so the
+fifty-eight marked sentences carry fifty-six claims, and thirty-two of them say that nothing was proved.
 That is the corpus's own definition of **reformulation**, yet the word appears as a label twenty times,
 ten in tables and ten in prose. The middle zone is not scarce; it is unnamed, and the corpus says it
 with a contrast instead of a noun.
@@ -440,7 +912,7 @@ The remaining objects do different work. "Not an identity", "not about", "not a 
 in two senses, which is false-friend work rather than a zone; "not a law", "not a model", "not a
 result" separate a description from a mechanism.
 
-With that count the map closes on fifty-five of the sixty-four files: the nine research notes listed
+With that count the map closes on fifty-six of the sixty-six files: the nine research notes listed
 above carry no zone language at all. The three notes that looked silent in the first two counts —
 `the-fold-closure.md`, `the-fold-division.md`, `the-fold-horizon.md` — mark exactly once each, and each
 mark is the one that matters:
@@ -554,6 +1026,19 @@ separate repository. `model/fold.py` implements the Joukowski quotient
 homothety, fold, cap/puncture ledger, solid angle, and closure checks runnable.
 The mapping, including the numerical audit of the theta and calendar notes, is
 in [FOLD_CORPUS.md](https://github.com/Puronbo/Universal-Theory-Informata/blob/main/FOLD_CORPUS.md).
+
+## Related record
+
+[Informational Foundations of Physics](https://doi.org/10.5281/zenodo.24902804) is a separate preprint
+by Yaoharee Lahtee (v3.8.1, 6 December 2026, CC-BY-4.0). It is not a publication of the Fold, and no
+claim here depends on it. It is cited because it keeps the same kind of ledger: its finite checks are
+labelled as finite diagnostics, its frozen failures are kept, and its release notes say what is not
+claimed. Its objects are not the Fold's - the record's carrier is a finite graph with a retained
+register and an append-only Tape, while the Fold's is a Euclidean scale family - so the shared words
+*record*, *observer*, and *zero* name different structures. `the-fold-void.md` maps the overlap and
+names what would have to exist for it to be more than a shared discipline. `tools/zenodo_record.py`
+holds the record's identity (DOI, version, date, licence, file hashes) and checks that this README and
+the void note cite it; `--fetch` compares the manifest with the live Zenodo API.
 
 ## What the Fold is for
 

@@ -262,10 +262,14 @@ The trace is the scalar signature `n−2`. The rank columns are the inertia coun
 the single `−1` direction, and `rank(σ_H+I)=n−1` is the `n−1` `+1` directions. The midpoint error is
 `½(P+σ_H P)` against `π_H P`.
 
-Two exact checks:
+Three exact checks:
 
 - the symmetric part of `J` is `0`, and `Pf(J)=1` in the plane;
 - `1 + (−1)ⁿ = χ(Sⁿ)` for `n = 1, 2, 3, 4, 5`: `0, 2, 0, 2, 0`.
+
+- the four inertias are recomputed by rational congruence in `tools/signature_ladder.py`: the zero is
+  `(0,0,n)` and the fold `(n-1,1,0)` for every `n` from 1 to 7, and the scalar signature cannot
+  separate them in the plane.
 
 ## What this does and does not say
 

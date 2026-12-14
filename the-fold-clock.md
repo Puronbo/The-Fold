@@ -185,6 +185,13 @@ accelerated observer's version is in `the-fold-unruh.md`.
 The temperature values are the horizon note's; the `T·M` constant, the period/area ratio, and Smarr are
 the new exact checks. The first-law row is a finite difference; the identity is analytic.
 
+`tools/clock_law.py` rebuilds the finite parts: the two clock vectors, the surface gravity of the static
+spherical horizon, the three bodies' radii, gravities, temperatures, and periods, the constant product
+`T·M`, the Euclidean cone's period, Smarr, the first law by finite differences, and the period/area tie.
+It also checks the ten rows of the table. The falsifier is a product `T·M` that varies with mass, a period
+other than `2πc/κ`, a Euclidean tip ratio other than `2π`, a Smarr ratio other than `1`, a first-law ratio
+away from `1`, or a period that fails to scale as `A^{1/(n−2)}`.
+
 ## What this does and does not say
 
 - It **does** identify the Killing clock as the invariant one and the affine parameter as gauge.

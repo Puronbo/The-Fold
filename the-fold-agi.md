@@ -13,8 +13,8 @@ Four parts, all of them mechanical:
 
 The usual architecture for a learning system is generator plus loss. This one is generator plus a
 **verifier** plus a **negative space**, and the third part is the one no benchmark measures. The corpus
-is a working instance of it in one narrow domain, with `43` notes, `188` labelled claims and a gate that
-has never been bypassed.
+is a working instance of it in one narrow domain, with `64` notes, `203` table claims and `257` prose
+labels, and a gate that has never been bypassed.
 
 ## The criterion
 
@@ -110,6 +110,25 @@ six-node graph, not the graph.
 - **Dictionary, not engine.** The corpus maps; it does not generate. The generator is the model. The
   claim "this corpus is an AGI" is the false friend, and it is the one this note is most likely to
   encourage.
+
+## Checks
+
+`tools/premise_gate.py` checks the criterion, the type argument, the ledger, and the adjunctions.
+
+| claim | result |
+|---|---|
+| the four values | a set of size `4` |
+| the gate | only the top value passes with no premise |
+| the type | two claims with equal confidence but different values; no scalar decodes both |
+| stage 1 ledger | twelve rows at `6 / 3 / 3` |
+| stages | `0–2` done, `6` partial, `3–5` not started |
+| adjunctions | four rows, distinct survivors |
+| the measure shadow | uniform weight on `ℤ/n` sums to `1`; doubling is well defined |
+| hosts | six: four adjunctions plus a bundle and an inertia |
+| the corpus | `64` notes, `203` table claims, `257` prose labels |
+
+The falsifier is a ledger tally other than `6 / 3 / 3`, a stage out of order, an adjunction that does not
+name its premise, or a claim whose value is recoverable from its confidence alone.
 
 ## The zones of this note
 

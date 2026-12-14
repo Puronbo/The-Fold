@@ -221,6 +221,25 @@ The explicit formula at `x = 20`, where `ψ(20) = 19.2656583145`:
 The convergence is conditional and not monotone; the partial sums approach `ψ(20)`. This is the
 "music" in its exact form: a finite sum over the first zeros, not a proof of where the rest lie.
 
+## Checks
+
+`tools/zeta_crease.py` rebuilds the note's numbers.
+
+| claim | result |
+|---|---|
+| the term | `n^{-s} = n^{-σ} e^{-i t ln n}`, modulus `n^{-σ}`, angle `−t ln n` |
+| the height | `h = ln n` |
+| the fold | `R(s) = 1 − s̄` is an involution; its fixed set is `Re s = 1/2` |
+| the orientation | `R` has `det = −1`: it is a reflection, not a rotation |
+| the projection | `(I + R)/2` lands on the crease |
+| `ξ` | `ξ(s) = ξ(1−s)` and `ξ(R(s)) = conj ξ(s)` |
+| the zeros | the first five sit on `Re s = 1/2` to working precision |
+| the formula | `ψ(20) = 19.265658...`; the error runs `0.490 → −0.003` |
+
+The falsifier is a term whose modulus or angle is not `n^{-σ}`, `−t ln n`; a fold whose fixed set is not
+`Re s = 1/2`; a `ξ` that fails either symmetry; a listed zero off the line; or a partial sum that does
+not approach `ψ(20)`.
+
 ## What this does and does not say
 
 - It **does** identify the Dirichlet term with the Fold's complex `k`: `n^{-s}` is a scale by

@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The Fold seam build protocol",
+  "description": "One schema for the three documents tools/seam_build.py emits. The `schema` field selects the variant.",
+  "oneOf": [
+    { "$ref": "#/$defs/plan" },
+    { "$ref": "#/$defs/workOrder" },
+    { "$ref": "#/$defs/noWork" },
+    { "$ref": "#/$defs/record" }
+  ],
+  "$defs": {
+    "zone": {
+      "enum": ["exact", "reformulation", "rhyme", "false friend", "unlabelled"]
+    },
+    "status": {
+      "enum": ["frozen", "hypothesis", "open"]
+    },
+    "counts": {
+      "type": "object",
+      "required": ["patches", "frozen", "hypothesis", "open", "ready"],
+      "additionalProperties": false,
+      "properties": {
+        "patches": { "type": "integer", "minimum": 0 },
+        "frozen": { "type": "integer", "minimum": 0 },
+        "hypothesis": { "type": "integer", "minimum": 0 },
+        "open": { "type": "integer", "minimum": 0 },
+        "ready": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "gateStep": {
+      "type": "object",
+      "required": ["name", "run", "required"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "run": { "type": "string" },
+        "required": { "type": "boolean" }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "index", "patch", "note", "status", "zone", "page", "after",
+        "ancestors", "children", "evidence", "transition", "breaks_if", "ready"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "index": { "type": "integer", "minimum": 1 },
+        "patch": { "type": "string", "minLength": 1 },
+        "note": { "type": "string", "pattern": "\\.md$" },
+        "status": { "$ref": "#/$defs/status" },
+        "zone": { "$ref": "#/$defs/zone" },
+        "page": { "type": "string" },
+        "after": { "type": ["string", "null"] },
+        "ancestors": { "type": "array", "items": { "type": "string" } },
+        "children": { "type": "array", "items": { "type": "string" } },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "transition": { "type": "string" },
+        "breaks_if": { "type": "string" },
+        "ready": { "type": "boolean" }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "required": [
+        "schema", "ok", "ledger", "cover", "counts", "gate", "next",
+        "items", "errors", "warnings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "const": "the-fold/seam-build-plan/v1" },
+        "ok": { "type": "boolean" },
+        "ledger": { "type": "string" },
+        "cover": { "type": "string" },
+        "counts": { "$ref": "#/$defs/counts" },
+        "gate": { "type": "array", "items": { "$ref": "#/$defs/gateStep" } },
+        "next": { "type": ["string", "null"] },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+        "errors": { "type": "array", "items": { "type": "string" } },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "workOrder": {
+      "type": "object",
+      "required": [
+        "schema", "ok", "reason", "patch", "note", "index", "status", "zone",
+        "page", "after", "ancestors", "children", "evidence", "transition", "breaks_if",
+        "task", "acceptance", "record", "gate", "prompt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "const": "the-fold/seam-work-order/v1" },
+        "ok": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "patch": { "type": "string" },
+        "note": { "type": "string" },
+        "index": { "type": "integer", "minimum": 1 },
+        "status": { "$ref": "#/$defs/status" },
+        "zone": { "$ref": "#/$defs/zone" },
+        "page": { "type": "string" },
+        "after": { "type": ["string", "null"] },
+        "ancestors": { "type": "array", "items": { "type": "string" } },
+        "children": { "type": "array", "items": { "type": "string" } },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "transition": { "type": "string" },
+        "breaks_if": { "type": "string" },
+        "task": { "type": "string" },
+        "acceptance": { "type": "array", "items": { "type": "string" } },
+        "record": { "type": "array", "items": { "type": "string" } },
+        "gate": { "type": "array", "items": { "$ref": "#/$defs/gateStep" } },
+        "prompt": { "type": "string" }
+      }
+    },
+    "noWork": {
+      "type": "object",
+      "required": ["schema", "ok", "work", "reason", "errors", "counts"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "const": "the-fold/seam-work-order/v1" },
+        "ok": { "type": "boolean" },
+        "work": { "type": "null" },
+        "reason": { "type": "string" },
+        "errors": { "type": "array", "items": { "type": "string" } },
+        "counts": { "$ref": "#/$defs/counts" }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["schema", "ok", "errors"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "const": "the-fold/seam-record/v1" },
+        "ok": { "type": "boolean" },
+        "errors": { "type": "array", "items": { "type": "string" } },
+        "warnings": { "type": "array", "items": { "type": "string" } },
+        "patch": { "type": "string" },
+        "status": { "$ref": "#/$defs/status" },
+        "counts": { "$ref": "#/$defs/counts" },
+        "next": { "type": ["string", "null"] },
+        "wrote": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -159,6 +159,27 @@ Every note supplies a base or a group for one of these arrows. Which is which:
 The bases are different — a point, a circle, a group, a Brillouin zone — and the coefficient group is
 always `ℤ/2`. That is the cleanest form of the corpus's oldest sentence: same group, different bundle.
 
+## Checks
+
+`tools/sign_table.py` checks the group, spectral, and bundle claims.
+
+| claim | result |
+|---|---|
+| `D_m` order | `2m` for `m = 3..8` |
+| characters of `D_m` | `2` for odd `m`, `4` for even `m` |
+| the three kernels at even `m` | `⟨r⟩`, `⟨r², s⟩`, `⟨r², rs⟩` |
+| sublattice sign | exists iff `m` is even |
+| last lattice with two signs | `m = 6` |
+| `h²` | `(v²q² + m²)I` |
+| `tr h` | `0` |
+| gap at `q = 0` | `2·abs(m)` |
+| Möbius monodromy `−1` | no global sign section |
+| square of the sign line | a section exists (`2w₁ = 0`) |
+
+The falsifier is a nontrivial character with `a = 1` at odd `m`, or a global nonzero section of the
+Möbius sign line, or two bands whose gap at `q = 0` is not `2·abs(m)`. The first would add a sign where
+the lattice forbids one; the second would make the fold's base obstruction disappear.
+
 ## What does not fold in
 
 The sign is exact because it is a coordinate and an involution. Words that need more than that do not

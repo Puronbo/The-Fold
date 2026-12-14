@@ -162,6 +162,14 @@ chart; only revision can change it.
 | a chart is the territory | false friend |
 | the "I" is the residue of the revision loop | rhyme |
 
+`tools/chart_loop.py` rebuilds the finite parts: the Gregorian cycle and its 97 leap days, the four date
+labels and their residues, the chart and its domain, the stable point and the two-cycle, the three
+grades, the three detector signals, and the shared closure, sampling, and lattice conditions. It also
+checks the thirteen rows of the table. The falsifier is a cycle that is not 146,097 days, a leap count
+other than 97, a mean year other than 365.2425, a label whose residue is not 56, a divisor count other
+than 80 or 8, a domain whose boundary is not the horizon, a revision map with no fixed point or cycle, a
+detector missing one of its three signals, or a closure other than `m = π/α`.
+
 ## Closing
 
 The observer reads with `(d, w)`. The chart is what the observer writes. Generality is the loop that

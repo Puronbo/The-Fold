@@ -185,18 +185,24 @@ direction group — not an identification, and it proves nothing about the zeta 
 | check | value |
 |---|---|
 | a point of `H_n` has signed distance `0` to `H_{−n}` | `0.0` |
-| rank of 20 normals through `P₀`; `\|sol − P₀\|` | `3`; `6.7e−16` |
-| `\|v(θ) + v(θ+π)\|` | `≤ 6.0e−16` |
-| residual of `x` on its own aperture cone | `≤ 3.4e−16` |
+| rank of 20 normals through `P₀`; `\|sol − P₀\|` | `3`; `≤ 3.4e−16` |
+| `\|v(θ) + v(θ+π)\|` | `≤ 1.4e−15` |
+| residual of `x` on its own aperture cone | `≤ 1.3e−15` |
 | residual of `x` with axis `⊥ x` at `α = 0.3` | `1.0` (the exclusion) |
-| orbit residual, 200 rotations and flips | `≤ 1.1e−16` |
-| reachability miss, random point at the same aperture | `≤ 1.1e−16` |
+| orbit residual, 200 rotations and flips | `≤ 2.3e−16` |
+| reachability miss, random point at the same aperture | `≤ 3.0e−16` |
 | null-cone residual; signs of `t` | `≤ 1.2e−15`; `+`, `−` |
 
 The first two rows are the pencil: one crease per unoriented normal, and only the point on all of them.
 The middle rows are the cones: every point on exactly one aperture, everything on some axis cone,
 nothing but the apex on all of them. The orbit rows are the phrase itself. The last row is the
 Lorentzian cousin.
+
+`tools/apex_map.py` rebuilds the finite claims: the reflection and its fixed hyperplane, the
+antipodal quotient, the pencil's intersection and union, the cone family's aperture coordinate, the
+orbit under rotations and flips, and the null cone. The falsifier is a crease whose two normals give
+different reflections, a point other than the apex on every crease, a cone with a point off its own
+aperture, an orbit that leaves the cone, or a null vector whose boost changes its sign.
 
 ## What this does and does not say
 

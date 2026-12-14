@@ -165,6 +165,18 @@ The functional equation itself was checked in `the-fold-zeta.md`: `ξ(s) − ξ(
 `s = 0.3 + 3i`. Here the numbers confirm the theta identity and the integral representation; the
 derivation is algebraic.
 
+`tools/theta_fold.py` rebuilds the tables and the derivation. It confirms the modular relation at the
+four values, the height form `ϑ(e^{−h}) = e^{h/2} ϑ(e^{h})`, and that the modular exponent is `1/2` (the
+log ratio, not an assumed value). It recomputes `I(s)` from the split formula `∫₁^∞ + 1/[s(s−1)]` and
+matches `π^{−s/2}Γ(s/2)ζ(s)` at both tabulated points, then checks the reflection `I(s) = I(1−s)`, the
+exponent swap, and the constant's symmetry. For a general exponent `α` it verifies the axis `Re s = α`
+and the constant `1/(s−2α) − 1/s`, recovering `1/[s(s−1)]` at `α = 1/2`. It also checks the invariant
+measure and the heat asymptotics `√t ϑ(t) → 1`.
+
+The falsifier is a modular residual above working precision, a height form with the factor on the wrong
+side, a Mellin integral off the closed form, a reflection that fails, or a general axis not at
+`Re s = α`.
+
 ## What this does and does not say
 
 - It **does** derive the functional equation from the theta fold, rather than assuming it.

@@ -124,6 +124,30 @@ integer: `k = 1` gives `γ = π` (graphene), `k = 2` gives `0` (bilayer), `k = 6
 hexagon supplies the lattice on which the `k = 1` zero sits; the winding is the zero's own charge, not
 the lattice's.
 
+## Checks
+
+`tools/crease_network.py` checks the zeros, the hexagon, the splitting, and the sum rules.
+
+| claim | result |
+|---|---|
+| zeros of `Re(z^k)` | `2k` rays, `k` lines at `π/k` |
+| splitting `z^k` | `k` simple zeros, total charge `k`, root sum `0` |
+| `Re(z⁶)` creases | `15°, 45°, …, 165°` |
+| rotation `30°` / `60°` / `90°` | `−1` / `+1` / `−1` |
+| six anti-symmetries | `(−1)⁶ = +1` |
+| `60°` orbits | two classes of three |
+| `15°` shift | creases to gaps |
+| argument principle, residues | `3` in the toy |
+| Gauss–Bonnet | `4π = 2πχ` for cube and tetrahedron |
+| Poincaré–Hopf | `2` on the sphere, `0` on the torus |
+| Lefschetz (circle, `θ ↦ 2θ`) | one fixed point, index `−1` |
+| Berry phase | `πk mod 2π` |
+| cone charge | `1 − sin θ ∈ [0,1]` |
+| codimension | `n − 2` |
+
+The falsifier is a `k`-fold zero that splits to a total charge other than `k`, a `Re(z⁶)` crease off
+the six-line set, a `60°` rotation that makes three orbits instead of two, or a Berry phase off `πk`.
+
 ## What is not local
 
 The charge is local; almost everything else is not. Three false friends, all of them near this note:

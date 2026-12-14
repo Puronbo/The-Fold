@@ -21,7 +21,7 @@ lake build
 
 Expected last line: `Build completed successfully`.
 
-The toolchain is pinned in `lean-toolchain` to `leanprover/lean4:v4.35.0`. The Lake package is
+The toolchain is pinned in `lean-toolchain` to `leanprover/lean4:v4.36.0`. The Lake package is
 `fold`; the default target is the library `Fold`.
 
 | file | contents |
@@ -29,7 +29,7 @@ The toolchain is pinned in `lean-toolchain` to `leanprover/lean4:v4.35.0`. The L
 | `Fold/Basic.lean` | the fold as an involution; fixed set, orbit, chart, cut |
 | `Fold/Scale.lean` | the scale action on `ℤ`; the datum, the collapse, the ray |
 | `Fold/Chi.lean` | capping, uncapping, puncturing, filling; the ledger and the space |
-| `Fold/Arithmetic.lean` | the four formats mod `99`, the Gregorian cycle, the Unix weeks |
+| `Fold/Arithmetic.lean` | the four formats mod `99`, the checksum `E + 10·O`, the Gregorian cycle, the Unix weeks |
 | `Fold/Wheel.lean` | the combinatorial wheel and its closure after `m` turns |
 | `Fold/Problems.lean` | Simpson, tolerance, contraposition, Monty Hall |
 | `Fold/Pressure.lean` | the linear hydrostatic law; monotone, unbounded, gauge |
@@ -134,6 +134,10 @@ inverse to puncturing is filling.
 |---|---|---|
 | `Fold.formats_mod_99` | the four formats are all `56` mod `99` | exact |
 | `Fold.formats_distinct` | the four formats are distinct labels | exact |
+| `Fold.date_checksum_agrees` | the checksum `E + 10·O` is `56` for all four formats | exact |
+| `Fold.date_checksum_single_digit` | on this label, every single-digit change moves the checksum | exact |
+| `Fold.date_checksum_odd_transposition` | on this label, an opposite-parity transposition moves the checksum | exact |
+| `Fold.date_checksum_even_transposition` | on this label, a same-parity transposition does not | exact |
 | `Fold.gregorian_cycle` | `146097 = 3³ · 7 · 773` | exact |
 | `Fold.unix_weeks` | `972518400 = 1608 · 604800` | exact |
 | `Fold.unix_week_residue` | `1608 ≡ 5 (mod 7)` | exact |
@@ -367,6 +371,10 @@ The axiom audit is reproducible with `#print axioms` in `Fold/Audit.lean`:
 |---|---|
 | `Fold.Cut.fix_iff` | none |
 | `Fold.formats_mod_99` | none |
+| `Fold.date_checksum_agrees` | `propext` |
+| `Fold.date_checksum_single_digit` | `propext` |
+| `Fold.date_checksum_odd_transposition` | `propext` |
+| `Fold.date_checksum_even_transposition` | `propext` |
 | `Fold.simpson_reversal` | none |
 | `Fold.chart_eq_iff` | `propext`, `Quot.sound` |
 | `Fold.desc_bijective` | `Quot.sound` |

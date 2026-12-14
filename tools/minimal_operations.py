@@ -19,10 +19,15 @@ of factors on which chi fails to be faithful.  The kernel of a tensor product is
 a diagonal congruence, not a product of kernels, and the naive count is wrong.
 
 Run: python tools/minimal_operations.py
+
+To ask about one modulus:
+
+    python tools/minimal_operations.py 15      # the cost of every character
 """
 
 from itertools import combinations
 from math import gcd, lcm
+import sys
 
 
 # ---------------------------------------------------------------- arithmetic
@@ -243,10 +248,21 @@ def show(n):
 
 
 def detail15():
-    n = 15
+    detail(15)
+
+
+def detail(n):
+    """Print every character of U(n): order, kernel size, cost, parity."""
     facs = cyclic_factors(n)
     get = coordinates(facs)
-    print("\nn = 15: U(15) = C2 x C4; j = (j on C2, j on C4)")
+    if len(facs) == 0:
+        print(f"\nn = {n}: U({n}) is trivial; the only character has cost 0")
+        return
+    if len(units(n)) > 240:
+        print(f"\nn = {n}: |U({n})| = {len(units(n))} is too large for a per-character table")
+        return
+    print(f"\nn = {n}: U({n}) as {len(facs)} cyclic factor(s), "
+          f"orders {'+'.join(str(f[1]) for f in facs)}")
     print("  j      ord  |ker|  cost  chi(-1)  -1 in ker")
     for j in characters(facs):
         ker = kernel(facs, j, n, get)

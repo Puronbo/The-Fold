@@ -80,10 +80,13 @@ f(k) = Σ_{j=1}^{3} e^{i k·δ_j} .
 At `K = (4π/(3√3), 0)` with `δ = {(0,1), (−√3/2,−1/2), (√3/2,−1/2)}`,
 
 ```
-f(K) = 1 + 2 cos(2π/3) = 0 ,      |∇f|(K) = 3/2 ,
+f(K) = 0 ,   ∂_x f(K) = −3/2 ,   ∂_y f(K) = 3i/2 ,
 ```
 
-so the low-energy Hamiltonian is
+so near `K`, `f ≈ (3/2)(−q_x + i q_y)` and `|f| = (3/2)|q|`. The two gradient
+components have equal modulus and are orthogonal in the complex plane, which is why the
+expansion is isotropic even though the Euclidean gradient norm `|∇f| = 3√2/2` is larger.
+The low-energy Hamiltonian is therefore
 
 ```
 h ≈ v_F (q_x σ_x + q_y σ_y) ,      v_F = 3t/2 .
@@ -115,6 +118,28 @@ sublattice splitting. The two structures are different, and the distinction is e
 
 So "the mass gap is the imaginary fabric" is the false friend; "the mass gap is the layer asymmetry in
 the host" is exact. The corrugated fabric of `the-fold-afar.md` gives the geometry, not the gap.
+
+## Checks
+
+`tools/hexagon_gap.py` checks the group and spectral claims.
+
+| claim | result |
+|---|---|
+| `D₆` order / `D₃` index | `12`; index `2` |
+| `2cos 60° = 1` | the last integer trace |
+| `Hom(D₆, ℤ/2)` | four characters, three index-2 kernels |
+| `Hom(D₃, ℤ/2)` | only the determinant |
+| pyramid defect at `n = 6` | differs from the circular deficit except at `90°` |
+| `n → ∞` limit | the circular `2π(1 − sin θ)` |
+| `f(K)` | `0` |
+| `∂ₓf(K)`, `∂ᵧf(K)` | `−3/2`, `3i/2` |
+| Dirac coefficient | `3/2` (Euclidean `‖∇f‖ = 3√2/2`) |
+| mass gap | `2·abs(m)` |
+| gauge shift `q → q − A` | gapless |
+
+The falsifier is a character of `D₆` beyond the four, or a pyramid defect that equals the circular
+deficit away from `90°`. The first would change the `ℤ/2` count; the second would erase the
+discrete-versus-smooth distinction.
 
 ## What the Fold supplies, and what it does not
 

@@ -211,6 +211,32 @@ The `∮ dk/k = 2πi` is the period of the description, not the age of the unive
 **hermeneutic circle with a physical anchor**: the same scale action that wrote the pattern is the one
 the observer uses to read it. The observer is the witness, not the author.
 
+## Checks
+
+`tools/loop_period.py` checks the one statement the retelling rests on: the period belongs to the
+description.
+
+| check | result |
+|---|---|
+| winding of `dk/k` at `r = 0.25, 1, 7` | `2πi` at every radius |
+| radius dependence of the winding | none to `10⁻⁹` (topological, not metric) |
+| residues of `dk/k` at `0` and `∞` | `+1`, `−1`, sum `0` |
+| real scale `x ↦ kx`, `k ≠ 1` | no period |
+| real scale at `k = 1` | period `1` |
+| complexified twist at fixed modulus | returns after `2π` |
+| complexified modulus when the scale moves | does not return |
+| pipeline order | one cycle through eight stages |
+
+The winding is the load-bearing row. On `k = r e^{iθ}`, `dk/k = i dθ`, so the integral is `2πi` for
+every `r`; the tool samples three radii to make the independence a number, not an assumption. Because
+it does not depend on `r`, the `2πi` is a winding number, not a length: it belongs to the description
+of `ℂ*`, not to a physical radius or to cosmic time. The real homothety has no period except `k = 1`;
+the `2π` appears only after the scale is complexified into a twist.
+
+The falsifier is a real `k ≠ 1` that returns after finitely many multiplications, or a winding that
+changes with the contour radius. The first would make the scale a physical loop; the second would
+make the period metric.
+
 ## What the loop is not
 
 - not a cyclic universe; there is no evidence for a bounce or a previous aeon;

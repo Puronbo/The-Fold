@@ -1,0 +1,36 @@
+name: Fold gate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Structural gate, lints, seams
+        run: |
+          python check.py
+          python tools/seam_audit.py --strict
+          python tools/seam_audit.py --selftest
+      - name: Closure status
+        continue-on-error: true
+        run: python tools/seam_audit.py --closed
+      - name: Python tests
+        run: |
+          if [ -d tests ]; then python -m unittest discover -s tests -v; fi
+          if [ -d agi ]; then python -m unittest discover -s agi -v; fi
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true

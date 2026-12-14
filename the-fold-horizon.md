@@ -105,6 +105,36 @@ V/A_H = r_s³/(3 r_s²) = r_s/3
 
 which is `984 m` for the Sun — the number the interactive shows when you slide onto `k*`.
 
+## Checks
+
+`tools/horizon_columns.py` checks both columns.
+
+The exact half is the exponent pair `(homothetic, fixed)` for each quantity:
+
+| quantity | `M ∝ k` | `M` fixed |
+|---|---|---|
+| `r_H` | `k` | `1` |
+| `A_H` | `k²` | `1` |
+| `S` | `k²` | `1` |
+| `T` | `1/k` | `1` |
+| `M` | `k` | `1` |
+| `R` | `k` | `k` |
+| `r_H/R` | `1` | `1/k` |
+| `V` | `k³` | `k³` |
+| `V/A_H` | `k` | `k³` |
+| `S*T` | `k` | `1` |
+
+The tool checks each relation (`r_H = 2GM/c²`, `A_H = 4πr_H²`, `S = A_H/4ℓ_P²`, `T ∝ 1/M`,
+`V = 4πR³/3`, `T dS = dM`) in both columns, then evaluates the fixed-mass values from the formulas:
+the Sun, Earth, and 70 kg water sphere reproduce the printed `k*`, `r_s`, `S/k_B`, and `T_H` to the
+table's four digits. Formation is `r_H/R = 1` at `k = k*`, and `V/A_H = r_s/3` there (`984 m` for the
+Sun). The homothetic ratio does not move with `k`; the fixed-mass `S` and `T` do not move while `R`
+falls.
+
+The falsifier is a quantity whose two exponents agree where the mass is held fixed, or a fixed-mass
+row whose `k*` is not `r_s/R`. The first would collapse the two columns; the second would break the
+formation condition.
+
 ## One caveat worth keeping
 
 `V/A → 0` is a statement about the *collapsing body's own volume* against the horizon area. It is

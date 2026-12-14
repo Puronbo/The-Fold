@@ -8,10 +8,10 @@ Bend the integer line at `c` and measure heights from the crease:
 h(n) = |n − c| ,      n ∈ ℤ .
 ```
 
-Two numbers meet at the same height exactly when they are symmetric about `c`:
+Two distinct numbers meet at the same height exactly when they are symmetric about `c`:
 
 ```
-h(n) = h(m)   ⟺   n + m = 2c .
+h(n) = h(m)   ⟺   n = m   or   n + m = 2c .
 ```
 
 So the bend is the involution `n ↦ 2c − n`, and its pairs are the orbits. Everything depends on one
@@ -80,10 +80,11 @@ creases are `c = 0` and `c = 1/2`:
 
 Two facts are exact and both are about `2`:
 
-- the two bends fix **two numbers in total**, for every `n ≥ 3`. Each congruence `2k ≡ b (mod n)` has
+- the two bends fix **two numbers in total**, for every `n ≥ 2`. Each congruence `2k ≡ b (mod n)` has
   `gcd(2, n)` solutions for `b = 0` and `0` or `1` for `b = 1`, and `gcd(2, n) + [gcd(2, n) = 1] = 2`;
-- `n = 2` is the one degenerate case, where `−1 = 1` makes both bends the identity and both fix
-  everything. The clock with two hours has no crease.
+- `n = 2` is the one degenerate case, where `−1 = 1` makes the first bend the identity and the second
+  the rotation. Their fixed counts are `2` and `0`, and the half-integer crease has no representative
+  because `2c ≡ 1 (mod 2)` has no solution. The clock with two hours has no crease.
 
 For `n` even the two bends look completely different — one holds two numbers, the other holds none.
 For `n` odd both hold exactly one, and they are conjugate: `r s r⁻¹ = r² s` steps the offset by `2`,
@@ -133,6 +134,28 @@ interval (`2(1 − n) = 2 − 2n < 0` for `n ≥ 2`), and the bend alone is idem
 
 "The integer line is chaotic when folded" is a false friend. "The integer line folds, and the interval
 doubles" is exact, and it names the premise the chaos needs.
+
+## Checks
+
+`tools/integer_bend.py` checks the bend, the clock, and the tent map.
+
+| claim | result |
+|---|---|
+| `h(n) = h(m)` | `n = m` or `n + m = 2c` |
+| integer crease | one fixed number |
+| half-integer crease | no fixed number, every number paired |
+| fixed by the two clock bends | `2` in total for `n ≥ 2` |
+| orbits of `k ↦ 1 − k` | `ceil(n/2)` |
+| `n = 2` | `k ↦ −k` fixes both, `k ↦ 1 − k` fixes none |
+| reflection classes | one for odd `n`, two for even `n` |
+| character `(1,0)` | exists iff `n` is even; `+1` / `−1` |
+| V arc length | unit speed, equal to the parameter difference |
+| turning | `π − 2β` |
+| cone deficit | `2π(1 − sin θ)` |
+| tent map | `fold ∘ double` |
+
+The falsifier is a half-integer crease with a fixed integer, a pair of clock bends whose fixed counts do
+not add to `2`, a character `(1,0)` at odd `n`, or a doubling that stays inside `ℤ`.
 
 ## The restatement
 

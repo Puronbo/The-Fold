@@ -194,6 +194,13 @@ Nyquist condition are different theorems about the two lattices.
 The alias and attenuation values are floating-point confirmations of the formulas; the crystallographic
 and signature rows are the closure and horizon notes' exact statements, restated.
 
+`tools/sampling_dual.py` rebuilds the finite parts: the alias formula, the Nyquist threshold, the Gaussian
+window and its half-sector value, the crystallographic restriction, the two lattices, the quasicrystal
+probe, the sphere's area ratio, the horizon signature, and the retarded support. It also checks the eight
+rows of the table. The falsifier is a sampled sequence that differs from its alias, an `N = 2m` case that
+resolves, a window attenuation off `e^{−π²/2}` at the half-sector, an integer `2cos(2π/n)` outside
+`n = 1,2,3,4,6`, a horizon signature other than `(2,0,1)`, or a retarded value outside the cone.
+
 ## What this does and does not say
 
 - It **does** give the discrete dual of the observer's window: a sampling lattice `a`, or `N` samples

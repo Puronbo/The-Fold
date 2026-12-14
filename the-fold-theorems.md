@@ -126,6 +126,32 @@ That is the meter's answer, and it is not the flattering one: three dependencies
 friction note may yet earn its place — friction is a boundary statement and item 12 is the closest
 neighbour — but it did not do so here, and the ledger is where that has to be said.
 
+## Checks
+
+`tools/theorem_ledger.py` checks the twelve rows, the six that close, and each number.
+
+| claim | result |
+|---|---|
+| the table | twelve rows at `6 / 3 / 3` |
+| the six | items `1, 2, 3, 4, 5, 7`, each with a Fold object |
+| the three with no object | no Fold object |
+| Gauss–Bonnet | `4.4429 + 1.8403 = 6.2832 = 2π` |
+| the period | `∮ dz/z = 2πi` at every radius |
+| Morse | `1 + 1 = 2` on the sphere, `1 − 2 + 1 = 0` on the torus |
+| Lefschetz | `0 ≡ 2`, `0 ≡ 0`, `6 ≡ −2` mod `2` |
+| Riemann–Hurwitz | `2 = 2·1 − 0`; `0 = 2·2 − 4` |
+| Borsuk–Ulam | `h(n) = h(2c − n)` |
+| Euler | `x·∇f = a f` at degree `a` |
+| Noether | `ι_Xω = 1`, `L_Xω = 0` |
+| argument principle | `ord(z³) = 3` |
+| Ward | winding `n`, unchanged by a perturbation |
+| KMS, Carnot | the ratios are `g_k`-invariant |
+| optical theorem | `Im f(0) = (k/4π)σ_total` |
+| the dependencies | three dependencies, one decoration |
+
+The falsifier is a row whose value contradicts its Fold object, a number off the printed value, or a
+dependency the ledger does not name.
+
 ## The tally
 
 `6 exact / 3 reformulation / 3 rhyme`, and the exact six are exactly the family the corpus predicted:

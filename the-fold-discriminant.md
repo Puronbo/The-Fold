@@ -71,8 +71,8 @@ parameters is the order:
 So the sentence is a theorem: **a zero of order `k + 1` carries exactly `k` parameters.** Not "some
 parameters" — the versal unfolding has dimension `k`, and no fewer parameters can realize every nearby
 configuration. `A₁` needs one number to be a fold, `A₂` needs two to be a cusp, `A₃` needs three to be a
-swallowtail. The `k` in the closure `2αm = 2π` and the `k` here are the same letter doing the same job:
-the order of the zero is the dimension of its parameter space.
+swallowtail. The `m` in the closure `2αm = 2π` and the order `k + 1` here are the same integer: the order
+of the zero is what the closure counts, and the dimension of its parameter space is one less.
 
 The `A₂` case can be written out completely. A double root `x = t` of `x³ + ax + b` requires
 
@@ -87,7 +87,7 @@ that is the crease network in two parameters.
 ## The network is the stratification by collision type
 
 The discriminant of a degree-`n` family is not one smooth sheet. It is stratified by **how the roots
-collide**, and the strata are indexed by the partitions of `n`:
+collide**, and the collision strata are indexed by the nontrivial partitions of `n`:
 
 | degree | partitions | strata of the discriminant |
 |---|---|---|
@@ -99,6 +99,25 @@ the finest. So "all interconnected at the creases" is exact in the strongest ava
 creases of a family are the discriminant, the discriminant is stratified, and every stratum is the
 discriminant of a smaller family. `A_k`'s network contains `A_{k−1}`'s, which is why the `A₁ ⊂ A₂ ⊂ …`
 ladder is the same shape as the closure ladder `m = 3, 4, 6`.
+
+## Checks
+
+`tools/discriminant_ladder.py` checks the real/complex fibres, the `A_k` ladder, and the strata.
+
+| claim | result |
+|---|---|
+| `x² = t` | two roots for `t > 0`, one at `0`, none for `t < 0` |
+| real fibre at `0` | jumps from `0` to `2`; no local cover |
+| complex lift | one turn `−x`, two turns `+x`, monodromy `(−1)ⁿ` |
+| deck transformation | `x ↦ −x` |
+| `A_k` | order `k + 1`, `k` parameters |
+| `A₂` discriminant | `4a³ + 27b² = 0`, the cusp `(−3t², 2t³)` |
+| `A₃` | a two-parameter surface |
+| collision strata | nontrivial partitions; codim `n − #parts` |
+| closure link | `m = 6` ↔ order `6` = `A₅`, five parameters |
+
+The falsifier is a real 2:1 cover at `t = 0`, a `k`-fold zero with other than `k` parameters, an `A₂`
+point off the cusp `4a³ + 27b² = 0`, or a collision stratum whose codimension is not `n − #parts`.
 
 ## What it does not say
 

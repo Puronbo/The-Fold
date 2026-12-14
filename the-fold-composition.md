@@ -145,13 +145,13 @@ them and only the arithmetic remains; keep them and the composition law appears.
 
 ## Checks
 
-`NumPy` at double precision; the reflection matrices are exact up to rounding.
+`NumPy` at double precision on angles in `[−π, π]`; the reflection matrices are exact up to rounding.
 
 | check | value |
 |---|---|
-| `‖σ(φ)² − I‖` | `≤ 1.1e−16` |
+| `‖σ(φ)² − I‖` | `≤ 2.3e−16` |
 | `det σ(φ)` | `−1` |
-| `‖σ(ψ)σ(φ) − R(2(ψ−φ))‖` | `≤ 1.3e−16` |
+| `‖σ(ψ)σ(φ) − R(2(ψ−φ))‖` | `≤ 1.1e−15` |
 | `det(σ(ψ)σ(φ))` | `+1` |
 | `abs` of the composite's eigenvalues | `1, 1` |
 | `1/a + 1/b − 2/(ab)` | `(a+b−2)/(ab)`; zero at `(0.5, 1.5)` and `(1.5, 0.5)` |
@@ -160,6 +160,13 @@ them and only the arithmetic remains; keep them and the composition law appears.
 The determinant row is the parity statement: two folds restore orientation. The eigenvalue row is the
 rotation statement: the composite is unitary. The reciprocal row is Vieta. The indicator row is the
 overlap statement.
+
+`tools/composition_law.py` rebuilds the finite claims: the reflection and rotation matrices, the
+quotient fold's fiber counts, the dihedral group, the crystallographic restriction, the indicator
+identity, and the reciprocal condition. The falsifier is a reflection that is not an involution, a
+composite with determinant other than `+1`, a quotient fold with one preimage off the crease, a
+non-crystallographic angle that admits an integer rotation, an indicator pair that disagrees off the
+overlap, or a midpoint pair whose harmonic mean is not the product.
 
 ## What this does and does not say
 

@@ -211,6 +211,13 @@ The modular period and the entropy identity are exact. The area-law rows are sca
 numerical evaluations of a specific field's coefficient. The mode-count rows are exact integer counts and
 their `4π` limit.
 
+`tools/wedge_entropy.py` rebuilds the finite parts: the wedge and its null boundary, the boost-invariant
+form, the modular flow's period, the Gibbs entropy relation, the area-law exponents, the mode counts and
+their `4π` limit, the sphere's octant ratio, and the coefficient split. It also checks the ten rows of the
+table. The falsifier is a wedge that leaves the null cone, a modular flow whose imaginary period is not
+`1`, a Gibbs entropy that misses `2π⟨K⟩ + ln Z`, an exponent other than `n−2`, a mode ratio that does not
+approach `4π`, or a coefficient that does not separate `c` from `1/4`.
+
 ## What this does and does not say
 
 - It **does** identify the observer's causal window with the Rindler wedge and its reduced state with the

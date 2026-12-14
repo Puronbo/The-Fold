@@ -188,6 +188,13 @@ The linear projection checks are in the first table: `π² = π`, `π` kills the
 and has rank `n−1`. It is always split — which is the geometric fact that makes the complexity question
 invisible to the geometry.
 
+`tools/complexity_map.py` rebuilds the finite parts: the projection laws, the finite relation and its
+section, the ledger arithmetic, the reversible maps and the null normal, the alternating sequence, the
+wall's counting, and the arithmetic of both tables. It also checks the correction in
+`the-fold-problems.md`. The falsifier is a projection that is not idempotent, a relation with a nonempty
+fiber and no witness, a ledger whose stages do not add or whose branches do not multiply, a reversible
+map that fails to invert, or a table row whose arithmetic does not close.
+
 ## What this does and does not say
 
 - It **does** give the exact logical form: `NP` is a projection, a solver is a section, `P = NP` is the

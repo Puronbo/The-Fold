@@ -237,6 +237,10 @@ No new measurements. The ratios above come from the existing horizon rows:
 | `Ω/4π` at the cone vertex, `θ = 60°` | `0.25` at every zoom |
 | `k = 0` | every `p > 0` vanishes; every `p < 0` diverges; `p = 0` survives |
 
+The exponent table and its arithmetic are checked by `tools/height_law.py`: the ratios `O(k)/O(1) = k^p`,
+the limits at `k = 0`, and the 60-degree cone (`Omega = pi`, `V = pi h^3/3`,
+`A = pi h^2(1 + sqrt(3)/2)`).
+
 The vertex check is the matter claim at the zero: the dimensional measures vanish, the aperture
 survives. That is why the zero still has a shape.
 

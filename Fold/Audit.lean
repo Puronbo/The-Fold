@@ -23,6 +23,11 @@ import Fold
 #print axioms Fold.scale_fix_iff
 #print axioms Fold.chi_puncture_cap
 #print axioms Fold.formats_mod_99
+#print axioms Fold.formats_distinct
+#print axioms Fold.date_checksum_agrees
+#print axioms Fold.date_checksum_single_digit
+#print axioms Fold.date_checksum_odd_transposition
+#print axioms Fold.date_checksum_even_transposition
 #print axioms Fold.rot_period
 #print axioms Fold.simpson_reversal
 #print axioms Fold.tolerance_not_trans

@@ -43,6 +43,11 @@ import Fold.Doubling
 #check Fold.cap_puncture_ne
 
 #check Fold.formats_mod_99
+#check Fold.formats_distinct
+#check Fold.date_checksum_agrees
+#check Fold.date_checksum_single_digit
+#check Fold.date_checksum_odd_transposition
+#check Fold.date_checksum_even_transposition
 #check Fold.gregorian_cycle
 #check Fold.unix_weeks
 

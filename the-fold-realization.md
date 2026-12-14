@@ -128,6 +128,28 @@ Two consequences, both exact about the process and not about the world:
 a state to be reached. The honest restatement is: *a corpus whose exact column grows without bound, and
 whose ratio does not.* That is what "close" means here.
 
+## Checks
+
+`tools/realization_limits.py` checks the measured table and each of the four ceilings.
+
+| claim | result |
+|---|---|
+| nine rows | `105 → 154`; `49` added over eight reads |
+| fraction per row | count over total, to three places |
+| mean and spread | `0.692 ± 0.011` |
+| slope | `−0.002`, inside the spread |
+| first seven | `0.693 ± 0.010` |
+| rows 8 and 9 | `7/13 = 0.538`, `18/19 = 0.947` |
+| complement | `31%` |
+| finiteness | no injection `n + 1 → n` |
+| cardinality | Cantor's diagonal escapes every list |
+| compactness | each finite subset has a finite model; the whole set has none |
+| undecidability | the diagonal function differs from every listed one |
+| finite groups | `ℤ/n` and `D₃` act on themselves with no fixed point under a nontrivial element |
+
+The falsifier is a row whose fraction is not its count over its total, a mean or spread off the quoted
+values, an injection from `n + 1` into `n`, or a finite model of the whole at-least set.
+
 ## The zones of this note
 
 - the four ceilings are exact mathematics, and they do not depend on the Fold;

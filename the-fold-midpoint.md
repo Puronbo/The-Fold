@@ -34,6 +34,13 @@ max |m_k(P) − g_((1+k)/2)(P)| = 4.578e−16
 which is roundoff. And `det m_k = ((1+k)/2)ⁿ` holds exactly in `n = 2` and `n = 3`; the measured
 deviation from the formula is `0`.
 
+`tools/midpoint_law.py` repeats the algebra in rational arithmetic, where the discrepancy is not
+small but zero. Over a grid of rational `k` and points it checks `m_k(P) = g_((1+k)/2)(P)`,
+`det m_k = ((1+k)/2)ⁿ` in `n = 2, 3`, the unique collapse at `k = −1`, the projection onto the crease
+(rank `n − 1`), the antipodal midpoint for real and imaginary `k`, and the reciprocal pair
+`k = 1/2`, `k = 2`. The relation fails if any rational probe breaks it, or if `det m_k` vanishes at a
+second value of `k`.
+
 ## The one value that collapses
 
 `det m_k` vanishes when `(1+k)/2 = 0`, i.e. at `k = −1`, and only there. At that value the map is

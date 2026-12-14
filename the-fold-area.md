@@ -189,21 +189,32 @@ log case and its universal coefficient are in `the-fold-logarithm.md`.
 
 ## Checks
 
+`tools/area_measure.py` reproduces every row below; the integer rows are exact, the integrals use
+Simpson's rule, and the entropy rows are identities at machine precision.
+
 | check | value |
 |---|---|
+| null form on `x⁰ = x¹`, `n = 3..7` | rank `n−2`, signature `(n−2, 0, 1)` |
+| null-form determinant | `0` (no volume form) |
 | `S = S_B` at `R = r_s`, Earth / Sun / 70 kg | `1.000000000000` |
-| analytic `4πGM²/(ħc)` vs `πr_s²/ℓ_P²` | diff `≤ 2.2e−16` |
+| analytic `4πGM²/(ħc)` vs `πr_s²/ℓ_P²` | agrees to `10⁻¹²` relative |
 | area scaling `r → kr` | `k²` in 4D |
 | modes on `S²`, `m = 1,2,5,10` | `4, 9, 36, 121` |
-| modes/area exponent, `n = 3,4,5` | `1, 2, 3` |
+| modes/area exponent, `n = 3,4,5,6` | `1, 2, 3, 4` |
 | sphere octant ratio | `1 + √2 = 2.414214` |
 | spheroid `a = 1, b = 2`, same bins | `3.391933` |
 | exterior `D = 2.281 r` | `Ω/4π = 5.061%` |
 | limb `D = r` | `Ω/4π = 1/2` |
 | affine area, 4D spherical congruence | `A = 4πλ²` |
 
-The entropy rows are exact identities checked at machine precision; the octant ratio is exact; the
-spheroid and solid-angle rows are numerical evaluations of the stated formulas.
+The first two rows are the null gauge: the induced form is degenerate, so it has no volume form, but
+its rank `n−2` is the area exponent. The mode rows are integer: the count of harmonics of degree at
+most `m` on `S^{n−2}` is a polynomial in `m` of degree `n−2`, the same exponent. The octant ratio is
+exact; the spheroid and solid-angle rows are numerical evaluations of the stated integrals.
+
+The falsifier is a null cross-section whose induced rank is not `n−2`, or a mode count whose
+polynomial degree differs from the area exponent. The first would give a horizon an invariant volume;
+the second would break "area is the mode count".
 
 ## What this does and does not say
 

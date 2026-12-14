@@ -91,6 +91,35 @@ window `w` scales too and `h/w` is invariant. If the observer's window is fixed,
 and that is the far-view limit. "From afar" is `w` fixed and `h` falling, i.e. the ratio `h/D`, not
 `k → 0`. This is the exact reconciliation of the paper's table with the folded-line note.
 
+## The discrete window
+
+The window has an exact discrete model, and it is where the observer meets the probability host. Put the
+grid at `n = 2^a m` states with `m` odd. The smallest feature the grid resolves is `1/n`; the part of the
+resolution that is a power of two is `2^a`, and its exponent is the discrete window:
+
+```
+w = a = v2(n)
+```
+
+Doubling on the grid has a transient of exactly `a` steps: after `a` doublings every state lies on the
+`m` states of the odd part, and the action there is a bijection.
+
+| `a` | `n` | transient | odd states | what the observer sees |
+|---|---|---|---|---|
+| 0 | 7 | 0 | 7 | no collapse; the uniform measure is fixed |
+| 1 | 14 | 1 | 7 | one step to the odd part |
+| 2 | 28 | 2 | 7 | two steps |
+| 3 | 56 | 3 | 7 | three steps |
+
+The odd part is uniform at every step, the transient included. So the probe sets the duration of the
+collapse and not its content: a finer binary grid sees the same odd part for longer, and an odd grid
+(`a = 0`) sees no transient at all. The zero is the object's; the clock to the odd part is the grid's.
+
+Reading `a` as the continuous `w` is a reformulation: one is a discrete resolution, the other a
+continuous one, and only the finite statement is exact. The falsifier is the parity bit: an odd grid
+showing a transient, or an even grid whose transient is not `v2(n)`, would split the claim. Both are
+checked in `tools/first_steps.py`.
+
 ## The two parameters are independent
 
 `d` and `w` act on different axes, and neither compensates for the other:
@@ -184,6 +213,7 @@ the two-parameter observer, not a new resolution theorem.
 | triangle residual, `w = 1` | `5.8295e−3` |
 | exponent shift, `p = 1, d = 3` | `h^{−2}` |
 | star parity, `d = 0,1,2,3,4` | `−,+,−,+,−` |
+| discrete window, `n = 2^a m` | transient `a = v2(n)`; odd `n`: `0` |
 
 The solid-angle values are the paper's geometry, rechecked; the semigroup and the attenuation are the new
 checks. The numbers are floating-point confirmations of the formulas, not measurements.
@@ -202,6 +232,9 @@ checks. The numbers are floating-point confirmations of the formulas, not measur
 - It **does not** derive the scale-space axioms from the Fold; the Gaussian is cited as the selected
   kernel, not deduced.
 - It **does not** claim the window is a physical instrument; it is a model of resolution.
+- It **does** give the window a discrete model: on `2^a m` states the transient is exactly `a = v2(n)`,
+  and an odd grid has none.
+- It **does not** identify `a` with the continuous `w`; that reading is a reformulation, not an identity.
 - It **does not** reprove the Rayleigh, Sparrow, or Airy results; those are in `the-fold-afar.md`.
 - It **does not** make the `d`-form reading a theorem; it is the Fold's reading of the observer's
   dimension, consistent with the paper's table and the star.

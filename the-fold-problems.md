@@ -719,7 +719,7 @@ surface to be resolved away — it is where `0/0` lives, the same zero-map kerne
 records, now with coordinates. The classical Markoff surface `x² + y² + z² = 3xyz` is this one
 rescaled by `3`: `F(3X, 3Y, 3Z) = 9(X² + Y² + Z² − 3XYZ)`, so the same singular point and the same
 Vieta folds appear in both normalizations. The orbit of `(3, 3, 3)` under the three involutions is
-the classical Markoff tree — `(3,3,6)`, `(3,6,15)`, `(6,15,39)`, … — which is the orbit of a fold
+the classical Markoff tree — `(3,3,6)`, `(3,6,15)`, `(3,15,39)`, … — which is the orbit of a fold
 group, not a new route. The trace is exact as a coordinate; “the trace proves the Markoff conjecture”
 is the false friend.
 
@@ -815,6 +815,16 @@ The hole-field statements are identities, not estimates: the period of `dk/k` on
 `2πi`, its residues at `0` and `∞` are `1` and `−1`, and the residue of `d log det(z−H)` at an
 eigenvalue is its multiplicity. The last is the argument principle applied to a polynomial; it is the
 one new exact classifier, and it is a restatement, not a bound.
+
+`tools/problem_map.py` rebuilds the finite claims and the map's tally. It parses the four-zone tables and
+checks the counts `5 / 4 / 4 / 4 / 1`; it recomputes Simpson's three cross-multiplied comparisons and the
+pooled totals; it builds the tolerance relation on `{0,1,2}` and closes it to one class; it checks the
+contraposition table and the Monty Hall count; it recomputes the fold inertia `(n−1,1,0)` and the negative
+Hodge form at `ρ = n` for `n = 2..5`; it verifies the Route B split for a block-diagonal `H`; and it
+rebuilds the hole field, the argument principle's residues, the Markoff and Fricke algebra, the
+Joukowski quotient, and the three-fold codimension table. The falsifier is a map whose counts differ, a
+pooled comparison that does not reverse, a tolerance relation that closes to more than one class, a
+contraposition row that fails, or a fold inertia that differs from the negative Hodge form at some `n`.
 
 ## The one sentence
 

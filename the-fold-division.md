@@ -61,6 +61,29 @@ m(k = −3) = g_{−1} = the fold itself
 
 Measured deviation from the formula: `0.0e+0` at `t = ¼`, `2.2e−16` at `t = ⅓`.
 
+## Checks
+
+`tools/division_law.py` repeats the whole note in rational arithmetic, where each discrepancy is not
+small but zero, on a rational grid rather than with floats.
+
+| claim | result |
+|---|---|
+| `q_t(P) = g_φ(P)`, `φ = 1 − t + tk` | holds on a rational grid |
+| `det q_t = φⁿ` | `n = 2, 3` |
+| `φ = 0` at `k_t = (t−1)/t` | unique for each `t ≠ 0` |
+| every `k ≠ 1` owned by `t = 1/(1−k)` | round trip closes |
+| `t ↔ 1−t` sends `k ↔ 1/k` | holds |
+| collapse midpoint factor `1 − 1/(2t)` | `−1` only at `t = 1/4`, `0` only at `t = 1/2` |
+| `m(k = −3) = g_{−1}` | the fold |
+| E1 `m_k^n = g_{f^n}` | `n ≤ 6` |
+| E2 `f_n = 1 + (k−1)/2^n` | satisfies the recurrence |
+| `m_a·m_b = m_c`, `c = 2f(a)f(b) − 1` | closes |
+| cross-ratio under a homothety | preserved |
+
+The falsifier is a rational `t ≠ 0, 1` whose owner `t = 1/(1−k)` does not return `k`, or a second
+division point whose collapse midpoint factor is `−1`. The first would break the ownership, the
+second the claim that the quarter point is the one fold.
+
 ## Two evolutions, and they are not the same
 
 **E1 — iterating the map.** Since `m_k = g_f` with `f = (1+k)/2`, composition multiplies factors:

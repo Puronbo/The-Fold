@@ -43,13 +43,13 @@ counted. Seven definitions, strongest first, with today's readings.
 
 | meter | question | reading |
 |---|---|---|
-| unexpected reuse | is a finding used by a note in another field? | `the-fold-sign.md` is cited from group theory, arithmetic and algebra: `3` inbound, `3` fields |
+| unexpected reuse | is a finding used by a note in another field? | `the-fold-sign.md` is cited from group theory, arithmetic and algebra: `6` inbound, `3` fields |
 | prediction | did a number get stated before it was computed? | `M ∝ N^{4/3}`, `3π/16 = 0.589`, `(ℤ/2)²`, `30°` negates `Re(z⁶)`, `0.693` |
 | compression | does it shorten a later explanation? | `x² = t` replaced the fold, the quotient, the holonomy and the masking with one equation |
 | prohibition | does it forbid something? | corrugation ≠ mass; a free twist ≠ an unworked twist; the integer line folds but does not double; the real fold is not a branched cover |
 | prompt closure | did a question produce an exact object? | `7` of `7` prompts since the hexagon |
 | redemption | were old rhymes retired? | `0` of `21`; the rhyme share is stable at `31%` |
-| discipline growth | did the gate learn a new kind of error? | `9` rules over `63` notes: `0` |
+| discipline growth | did the gate learn a new kind of error? | `9` rules over `64` notes: `0` |
 
 The citation meter is now runnable:
 
@@ -57,8 +57,8 @@ The citation meter is now runnable:
 python fold_lint.py reuse
 ```
 
-and it prints `377` edges over `63` notes — `5.98` per note — with the notes that nothing cites.
-Fifteen are uncited: the thirteen research notes outside the zone map, and the two fold-note orphans.
+and it prints `387` edges over `65` notes — `5.95` per note — with the notes that nothing cites.
+Seventeen are uncited: the thirteen research notes outside the zone map, and four fold-note orphans.
 The research papers are the newest and cite each other rarely, so their count is expected; what is not
 expected is that **no fold note has yet been written that needed them.**
 
@@ -98,6 +98,27 @@ test a count cannot fake.
 
 That was a cheap, mechanical, falsifiable test of whether anything was taken. It is better than asking
 whether the corpus "feels" valuable, because it cannot be argued with.
+
+## Checks
+
+`tools/value_meters.py` checks completeness, the four readings, the seven meters, and the citation count.
+
+| claim | result |
+|---|---|
+| completeness | a toy theory is satisfiable when and only when it has a model |
+| asymmetry | the at-least theory is consistent with no finite model |
+| the four readings | four rows, one of each value |
+| the meters | seven rows, in order |
+| prompt closure | `7` of `7` |
+| redemption | `0` of `21`, the complement `31%` |
+| prediction | `3π/16 = 0.589` before it is computed |
+| citation count | `387` edges over `65` notes, `5.95` per note |
+| uncited | `17`: thirteen research notes, four fold-note orphans |
+| sign reuse | `6` inbound, `3` fields |
+| the orphan test | four dependencies named in the theorems ledger |
+
+The falsifier is a toy theory that is consistent with no model, an uncited research note that a fold
+note in fact cites, a citation count off the meter, or a dependency the ledger does not name.
 
 ## The zones of this note
 

@@ -115,6 +115,31 @@ The invariant ring is the constants, but the zero still has a signature: the nul
 `n` directions with no sign. Under the full similarity group only `n` survives; the fold is the first
 split, with inertia `(n−1,1,0)`. See `the-fold-signature.md`.
 
+## Checks
+
+`tools/invariant_ring.py` checks the ring and orbit claims in rational arithmetic.
+
+| claim | result |
+|---|---|
+| `kI` orthogonal iff `k² = 1` | `{I, −I}` in `n = 2, 3` |
+| the scaling and fold groups meet | only in `{I, −I}` |
+| a degree-`d` monomial scales by `k^d` | `d = 1, 2, 3` |
+| only degree `0` is a polynomial invariant | `d = 1, 2, 3` move |
+| rational `x/y` survives a scaling | holds |
+| a length scales by `k` | `‖kP − kQ‖² = k²‖P − Q‖²` |
+| relative length change | `‖k − 1‖ = 0.85` at `k = 1.85` |
+| a scaling fixes the angle | `cos²` invariant |
+| sign of `k` | keeps or reverses direction |
+| a reflection is an isometry | `‖σA − σB‖² = ‖A − B‖²` |
+| a reflection reverses its normal | `n·σA = −n·A` |
+| the fold ring | `(n·P)²` and `P − (n·P)n` fixed |
+| division cross-ratio | `t(1−s)/(s(1−t))`, independent of `k` |
+| at the collapse | the map is constant; the cross-ratio is undefined |
+
+The falsifier is a degree-`d > 0` monomial that is fixed for every `k`, or a scaling that changes
+the squared cosine. The first would enlarge the polynomial ring; the second would make a scaling
+non-conformal.
+
 ## The three sentences
 
 - **Scaling** keeps direction and cross-ratio, destroys length.

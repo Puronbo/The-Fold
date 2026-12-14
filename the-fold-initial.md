@@ -174,8 +174,9 @@ its centre and its parameter.
 - It **does** reduce the initial data to a dimension and a centre.
 - It **does not** say the point is the empty set, the identity, one direction, or an aperture.
 - It **does not** derive the point from anything simpler; it is the base case.
-- It **does not** give a single initial object for the whole corpus. The geometric register starts at
-  the point; the analytic register starts at theta; they meet at the crease.
+- It **does not** give a single initial object that persists unchanged across the corpus. The initial
+  object changes as it multiplies: the geometric register starts at the point, the analytic register
+  at theta, and they meet at the crease. The seam ledger roots the book at the multiplying point.
 
 ## The one sentence
 

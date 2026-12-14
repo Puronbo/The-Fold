@@ -178,6 +178,13 @@ or the `1/4G_N`.
 The dimension and coefficient rows are exact. The AdS₃/CFT₂ rows are the standard Brown–Henneaux and
 RT results. The species rows are the large-`N` scaling, not an exact equality for finite `N_c`.
 
+`tools/holographic_rt.py` rebuilds the finite parts: the dimension count, the codimension-two match, the
+shared `1/4G_N`, the whole-boundary identification with the horizon, the AdS₃ central charge and log, the
+species scaling, and the quantum correction. It also checks the nine rows of the table. The falsifier is a
+dimension count that leaves `A_min/G_N` with units, a minimal surface of the wrong codimension, a
+coefficient other than `1/4G_N`, an AdS₃ charge other than `3ℓ/(2G_N)`, a log coefficient other than
+`ℓ/(2G_N)`, or a species scaling that fails to track `N_c²`.
+
 ## What this does and does not say
 
 - It **does** state the RT formula `S_EE = A_min/(4G_N)` and the dimension count that makes it

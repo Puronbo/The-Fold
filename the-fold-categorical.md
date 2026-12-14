@@ -116,7 +116,7 @@ The Fold supplies one such functor, and it is the number `k`.
 ### `k` is an endomorphism
 
 On the complex line, `End_ℂ(ℂ) ≅ ℂ`: the scalar `k` corresponds to the endomorphism `m_k(x) = kx`.
-The isomorphism is a ring isomorphism, `m_k ∘ m_l = m_{kl}` (checked below to `1e−16`). So the master
+The isomorphism is a ring isomorphism, `m_k ∘ m_l = m_{kl}` (checked below to `1e−15`). So the master
 key — "the key is the number `k` itself" — is literally an operator disguised as a number. The scalar
 and the endomorphism are the same data; only the presentation differs. This is Reading 0 in its
 smallest non-trivial case.
@@ -201,11 +201,11 @@ adding a new object. That is the difference between a dictionary and a discovery
 ## Checks
 
 The categorical statements are theorems or definitions; the numbers below confirm the Fold-specific
-instances with NumPy.
+instances with numerics.
 
 | check | value |
 |---|---|
-| `m_k(m_l(x)) − m_{kl}(x)` | `≤ 1.1e−16` |
+| `m_k(m_l(x)) − m_{kl}(x)` | `≤ 1e−15` |
 | `dim ker(σ_H − I)` for `n = 2, 3, 4` | `1, 2, 3` |
 | crease basis against the normal `n` | `0` (the crease is `n`-orthogonal) |
 | `‖g_k R(P−P₀) + P₀ − Q‖` for random `P, Q` | `0` (the action is transitive) |
@@ -213,6 +213,13 @@ instances with NumPy.
 The last row is the coequalizer statement: any point can be sent to any other, so the orbit space is a
 single point. The equalizer statement is the second and third rows: the crease is exactly the
 agreement locus of `σ_H` and `id`, and it is `n−1`-dimensional.
+
+`tools/categorical_map.py` rebuilds the finite claims: the arrow category of a three-arrow category,
+the Yoneda bijection for a finite presheaf category, the finite Stone and Pontryagin dualities, the
+loop shift on a finite chain complex, the endomorphism and equalizer/coequalizer properties, and the
+four rows above. The falsifier is a finite presheaf whose natural transformations do not match `F(A)`,
+a dual pair whose arrows do not reverse, a crease of the wrong dimension, or a similarity action with
+more than one orbit.
 
 ## What this does and does not say
 

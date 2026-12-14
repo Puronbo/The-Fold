@@ -154,6 +154,18 @@ The stage equations:
 null: the horizon's zero is a cone, not a point. And `Re ζ = Im ζ = 0` at `ρ₁` is the
 codimension-two fact: a zeta zero is two real equations.
 
+`tools/pipeline_zeros.py` rebuilds the stages. It parses the eight-row table, confirms that the twist and
+the observer are the only stages with no zero, and that the first and last are the same datum. It
+recomputes each equation: `det(kI) = kⁿ` and the collapse at `k = 0`; `rank(σ_H − I) = 1`,
+`rank(σ_H + I) = n − 1`, `det σ_H = −1`; `det(J − I) = 2`, `J² + I = 0`, zero symmetric part,
+`Pf(ω) = 1`; `cos(2π/m) = −1, −½, 0, ½` with the zero at `m = 4`; `g(v,v) = 0` with the induced form
+`(1, 0, 1)` on the null cone; and the Hodge star's `⋆² = (−1)^{d(n−d)}` for every `d`. It also re-reads
+the codimension and degree columns and checks `Re ζ(ρ₁) = Im ζ(ρ₁) = 0`.
+
+The falsifier is a stage that produces a zero at the twist or the observer, a fold with a kernel instead
+of a fixed hyperplane, a twist with a nonzero fixed point, a closure angle not at `m = 4`, a horizon
+point off the null cone, or a star whose square is not a sign.
+
 ## What this does and does not say
 
 - It **does** order the zeros by stage and show that each solves a different equation.

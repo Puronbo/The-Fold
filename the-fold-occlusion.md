@@ -188,6 +188,12 @@ fixed probe point and a random unit normal.
 The first row is the flip, the second is the dropping, the third is the side-blindness of the metric.
 The crease itself is exact: `s = 0` is fixed.
 
+`tools/occlusion.py` recomputes the three residuals for `n = 2, 3, 4` and adds the algebra: `σ_H` is an
+involution with `det = −1` and trace `n − 2`, `π_H` is idempotent with rank `n − 1`, `Q` is even in `s`
+while `s` is odd, `J` has `det = +1` and `J² = −I`, and the null horizon's induced form has dimension
+`n − 1`. The falsifier is a fold that keeps `s`, a projection that is not idempotent, a metric that sees
+the sign, or a twist with `det = −1`.
+
 ## What this does and does not say
 
 - It **does** make "front and back" exact: the two signs of the normal coordinate, exchanged by

@@ -261,6 +261,14 @@ The exact-arithmetic rows check the sign and the factor `4`; they do not check t
 which are the literature's. The AdS₃/CFT₂ row is the Brown–Henneaux and Ryu–Takayanagi result. The
 "odd `n`" row is the vanishing of the anomaly, not a numerical cancellation.
 
+`tools/log_coefficient.py` rebuilds the finite parts: the power sum, the sign law and the four scalar
+coefficients, the coefficient of `ln(R/ε)`, the two- and four-dimensional forms, the vanishing in odd
+dimensions, the additivity of the height, the theta `1/2` comparison, and the AdS₃ central charge. It also
+checks the fourteen rows of the table. The falsifier is a power sum that does not stop at `n−2`, a sign law
+other than `(−1)^{n/2}4a_n`, a coefficient of `ln(R/ε)` away from `−g_0`, a two-dimensional value away from
+`c/3`, a logarithm in an odd dimension, a height map that fails to add, or an AdS₃ charge other than
+`3ℓ/(2G_N)`.
+
 ## What this does and does not say
 
 - It **does** state the short-distance expansion and identify the logarithmic coefficient `g_0` as the

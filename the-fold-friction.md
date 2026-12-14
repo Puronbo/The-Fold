@@ -135,6 +135,27 @@ The Fold is the first ledger. Calling the twist "work" because a material would 
 friend; calling the twist "free" because the shape is symmetric is the same false friend mirrored. The
 `U(1)` is one group with two ledgers, and the interface is what decides which one applies.
 
+## Checks
+
+`tools/friction_ledger.py` checks the contact laws and the spin integrals.
+
+| claim | result |
+|---|---|
+| plastic junction | `F ∝ N`, `μ = τ/p*` |
+| one Hertz sphere | `A ∝ N^{2/3}`, `F ∝ N^{2/3}` |
+| exponential asperities | `A ∝ N` |
+| static contact | power `0`, force nonzero |
+| contact set | codimension one |
+| `g_k` scaling | `N, A, F ∝ k²`; ratios fixed |
+| uniform disc spin | `M = (2/3) μ N a` |
+| Hertzian disc spin | `M = (3π/16) μ N a` |
+| Hertzian spin exponent | `M ∝ N^{4/3}` |
+| fixed load, larger patch | `M ∝ √A` |
+| fixed pressure, larger patch | `M ∝ A^{3/2}` |
+
+The falsifier is a plastic junction whose `F/N` depends on `N`, an exponential asperity model whose
+`A/N` drifts with separation, a spin moment off `2/3` or `3π/16`, or a `g_k` that changes `μ`.
+
 ## What is left after the transaction
 
 `μ = τ/p*`. Area cancels, load cancels, speed cancels. What remains is a ratio of two stresses and a

@@ -108,6 +108,27 @@ of two" is the local normal sign; the polyhedron is the global many; the solid i
 That is the precise sense in which zeros are facets to reality: they are the cuts that make a body
 finite. A facet is not a hole in the body; it is the body's edge.
 
+## Checks
+
+`tools/facet_count.py` counts the codimension in each row.
+
+| claim | result |
+|---|---|
+| the table | four rows: `1`, `n`, `2`, `1` in the line |
+| the crease | dimension `n−1`, codimension `1`, signature `(n−1, 1, 0)`, `det = −1` |
+| the scale | image `0`, codimension `n`, kernel `n`, signature `(0, 0, n)` |
+| the square | `4` facets of dimension `1`, `4` vertices, each on `2` facets |
+| the cube | `6` facets of dimension `2`, `8` vertices, each on `3` facets |
+| the supporting functional | nonnegative on the body, zero on its facet |
+| the non-supporting zero | `x − ½` changes sign and cuts the interior |
+| the zeta zero | `Re z = Im z = 0`: dimension `0`, codimension `2` |
+| the line | one equation: dimension `1`, codimension `1`; a point on it is codimension `1` in the line |
+| the degree | a linear and a quadratic can both give codimension `1` |
+
+The falsifier is a row whose codimension is wrong, a crease that is not codimension one, a scale
+whose image is not a point, a vertex that is not the meeting of `n` facets, or a zeta zero that is
+not isolated in the plane.
+
 ## What is not exact
 
 - **Not every zero is a facet.** A facet has codimension one. A zeta zero has codimension two; a

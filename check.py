@@ -337,6 +337,561 @@ except Exception as exc:
     fail(f"README zone map: could not check: {exc}")
 
 
+# ---------------------------------------------------------------- seams
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import seam_audit
+
+    seam = seam_audit.audit()
+    for message in seam.errors:
+        fail(message)
+    if not seam.errors:
+        ok(
+            f"seams: {len(seam.entries)} patches "
+            f"({seam.frozen} frozen, {seam.hypothesis} hypothesis, {seam.open} open)"
+        )
+    if seam_audit.selftest(verbose=False) != 0:
+        fail("seams: the auditor's own selftest failed")
+    else:
+        ok("seams: auditor selftest")
+
+except Exception as exc:
+    fail(f"seams: could not run seam_audit: {exc}")
+
+try:
+    import seam_build
+
+    plan_errors = seam_build.check()
+    for message in plan_errors:
+        fail(f"build plan: {message}")
+    if not plan_errors:
+        ok("build plan: generated plan matches the ledger")
+    if seam_build.selftest(verbose=False) != 0:
+        fail("build plan: the scheduler's own selftest failed")
+    else:
+        ok("build plan: scheduler selftest")
+except Exception as exc:
+    fail(f"build plan: could not run seam_build: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import first_steps
+
+    if first_steps.selftest(verbose=False) != 0:
+        fail("first steps: the probability selftest failed")
+    else:
+        ok("first steps: exact doubling pushforwards")
+except Exception as exc:
+    fail(f"first steps: could not run first_steps: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import signature_ladder
+
+    if signature_ladder.selftest(verbose=False) != 0:
+        fail("signature ladder: the inertia selftest failed")
+    else:
+        ok("signature ladder: exact inertia of the four operators")
+except Exception as exc:
+    fail(f"signature ladder: could not run signature_ladder: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import height_law
+
+    if height_law.selftest(verbose=False) != 0:
+        fail("height law: the exponent selftest failed")
+    else:
+        ok("height law: exponents, limits, and the 60-degree cone")
+except Exception as exc:
+    fail(f"height law: could not run height_law: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import closure_ladder
+
+    if closure_ladder.selftest(verbose=False) != 0:
+        fail("closure ladder: the closure selftest failed")
+    else:
+        ok("closure ladder: integer rotations and the five lattice survivors")
+except Exception as exc:
+    fail(f"closure ladder: could not run closure_ladder: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import horizon_columns
+
+    if horizon_columns.selftest(verbose=False) != 0:
+        fail("horizon columns: the horizon selftest failed")
+    else:
+        ok("horizon columns: exponents and the fixed-mass values")
+except Exception as exc:
+    fail(f"horizon columns: could not run horizon_columns: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import area_measure
+
+    if area_measure.selftest(verbose=False) != 0:
+        fail("area measure: the area selftest failed")
+    else:
+        ok("area measure: null rank, mode exponent, and Bekenstein saturation")
+except Exception as exc:
+    fail(f"area measure: could not run area_measure: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import loop_period
+
+    if loop_period.selftest(verbose=False) != 0:
+        fail("loop period: the loop selftest failed")
+    else:
+        ok("loop period: the winding, the real scale, and the twist")
+except Exception as exc:
+    fail(f"loop period: could not run loop_period: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import midpoint_law
+
+    if midpoint_law.selftest(verbose=False) != 0:
+        fail("midpoint law: the midpoint selftest failed")
+    else:
+        ok("midpoint law: the identity, the collapse, and the crease")
+except Exception as exc:
+    fail(f"midpoint law: could not run midpoint_law: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import division_law
+
+    if division_law.selftest(verbose=False) != 0:
+        fail("division law: the division selftest failed")
+    else:
+        ok("division law: the ownership, the pairing, and the two evolutions")
+except Exception as exc:
+    fail(f"division law: could not run division_law: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import invariant_ring
+
+    if invariant_ring.selftest(verbose=False) != 0:
+        fail("invariant ring: the invariants selftest failed")
+    else:
+        ok("invariant ring: the orbit meeting point, the ring, and the cross-ratio")
+except Exception as exc:
+    fail(f"invariant ring: could not run invariant_ring: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import cone_range
+
+    if cone_range.selftest(verbose=False) != 0:
+        fail("cone range: the cone selftest failed")
+    else:
+        ok("cone range: the formulas, the chart, the overlap, and the fold group")
+except Exception as exc:
+    fail(f"cone range: could not run cone_range: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import hexagon_gap
+
+    if hexagon_gap.selftest(verbose=False) != 0:
+        fail("hexagon gap: the hexagon selftest failed")
+    else:
+        ok("hexagon gap: the dihedral group, the defect, and the Dirac spectrum")
+except Exception as exc:
+    fail(f"hexagon gap: could not run hexagon_gap: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import initial_parameters
+
+    if initial_parameters.selftest(verbose=False) != 0:
+        fail("initial parameters: the root selftest failed")
+    else:
+        ok("initial parameters: dimension, datum, and scale")
+except Exception as exc:
+    fail(f"initial parameters: could not run initial_parameters: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import sign_table
+
+    if sign_table.selftest(verbose=False) != 0:
+        fail("sign table: the sign selftest failed")
+    else:
+        ok("sign table: the characters, the kernels, the gap, and w1")
+except Exception as exc:
+    fail(f"sign table: could not run sign_table: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import integer_bend
+
+    if integer_bend.selftest(verbose=False) != 0:
+        fail("integer bend: the bent-line selftest failed")
+    else:
+        ok("integer bend: the creases, the clock, and the tent map")
+except Exception as exc:
+    fail(f"integer bend: could not run integer_bend: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import friction_ledger
+
+    if friction_ledger.selftest(verbose=False) != 0:
+        fail("friction ledger: the friction selftest failed")
+    else:
+        ok("friction ledger: the contact laws, the two ledgers, and the spin")
+except Exception as exc:
+    fail(f"friction ledger: could not run friction_ledger: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import crease_network
+
+    if crease_network.selftest(verbose=False) != 0:
+        fail("crease network: the network selftest failed")
+    else:
+        ok("crease network: the zeros, the hexagon, the splitting, and the sums")
+except Exception as exc:
+    fail(f"crease network: could not run crease_network: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import discriminant_ladder
+
+    if discriminant_ladder.selftest(verbose=False) != 0:
+        fail("discriminant ladder: the discriminant selftest failed")
+    else:
+        ok("discriminant ladder: the real/complex fibres, A_k, and the strata")
+except Exception as exc:
+    fail(f"discriminant ladder: could not run discriminant_ladder: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import realization_limits
+
+    if realization_limits.selftest(verbose=False) != 0:
+        fail("realization limits: the realization selftest failed")
+    else:
+        ok("realization limits: the measured table and the four ceilings")
+except Exception as exc:
+    fail(f"realization limits: could not run realization_limits: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import premise_gate
+
+    if premise_gate.selftest(verbose=False) != 0:
+        fail("premise gate: the gate selftest failed")
+    else:
+        ok("premise gate: the criterion, the type, the ledger, and the adjunctions")
+except Exception as exc:
+    fail(f"premise gate: could not run premise_gate: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import value_meters
+
+    if value_meters.selftest(verbose=False) != 0:
+        fail("value meters: the value selftest failed")
+    else:
+        ok("value meters: completeness, the seven meters, and the citation count")
+except Exception as exc:
+    fail(f"value meters: could not run value_meters: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import theorem_ledger
+
+    if theorem_ledger.selftest(verbose=False) != 0:
+        fail("theorem ledger: the ledger selftest failed")
+    else:
+        ok("theorem ledger: the twelve rows, the six that close, and the numbers")
+except Exception as exc:
+    fail(f"theorem ledger: could not run theorem_ledger: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import void_map
+
+    if void_map.selftest(verbose=False) != 0:
+        fail("void map: the void selftest failed")
+    else:
+        ok("void map: the ten words, the six hosts, and the death split")
+except Exception as exc:
+    fail(f"void map: could not run void_map: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import occlusion
+
+    if occlusion.selftest(verbose=False) != 0:
+        fail("occlusion: the occlusion selftest failed")
+    else:
+        ok("occlusion: the fold, the projection, the metric, and the twist")
+except Exception as exc:
+    fail(f"occlusion: could not run occlusion: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import zeta_crease
+
+    if zeta_crease.selftest(verbose=False) != 0:
+        fail("zeta crease: the zeta selftest failed")
+    else:
+        ok("zeta crease: the term, the fold, the zeros, and the formula")
+except Exception as exc:
+    fail(f"zeta crease: could not run zeta_crease: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import facet_count
+
+    if facet_count.selftest(verbose=False) != 0:
+        fail("facet count: the facet selftest failed")
+    else:
+        ok("facet count: the codimension of each zero")
+except Exception as exc:
+    fail(f"facet count: could not run facet_count: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import theta_fold
+
+    if theta_fold.selftest(verbose=False) != 0:
+        fail("theta fold: the theta selftest failed")
+    else:
+        ok("theta fold: the modular relation, the Mellin shadow, and the exponent 1/2")
+except Exception as exc:
+    fail(f"theta fold: could not run theta_fold: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import pipeline_zeros
+
+    if pipeline_zeros.selftest(verbose=False) != 0:
+        fail("pipeline zeros: the pipeline selftest failed")
+    else:
+        ok("pipeline zeros: the eight stages, five kinds, two gaps")
+except Exception as exc:
+    fail(f"pipeline zeros: could not run pipeline_zeros: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import problem_map
+
+    if problem_map.selftest(verbose=False) != 0:
+        fail("problem map: the map selftest failed")
+    else:
+        ok("problem map: the zones, the finite rows, and the hole field")
+except Exception as exc:
+    fail(f"problem map: could not run problem_map: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import categorical_map
+
+    if categorical_map.selftest(verbose=False) != 0:
+        fail("categorical map: the categorical selftest failed")
+    else:
+        ok("categorical map: the arrow category, Yoneda, duality, looping, and the Fold")
+except Exception as exc:
+    fail(f"categorical map: could not run categorical_map: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import composition_law
+
+    if composition_law.selftest(verbose=False) != 0:
+        fail("composition law: the composition selftest failed")
+    else:
+        ok("composition law: folds add, parameters multiply, and the two conditions")
+except Exception as exc:
+    fail(f"composition law: could not run composition_law: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import apex_map
+
+    if apex_map.selftest(verbose=False) != 0:
+        fail("apex map: the apex selftest failed")
+    else:
+        ok("apex map: the pencil, the cone family, the orbit, and the null cone")
+except Exception as exc:
+    fail(f"apex map: could not run apex_map: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import complexity_map
+
+    if complexity_map.selftest(verbose=False) != 0:
+        fail("complexity map: the complexity selftest failed")
+    else:
+        ok("complexity map: the projection, the ledgers, and the wall")
+except Exception as exc:
+    fail(f"complexity map: could not run complexity_map: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import crease_height
+
+    if crease_height.selftest(verbose=False) != 0:
+        fail("crease height: the crease-height selftest failed")
+    else:
+        ok("crease height: the affine crease, the two heights, and the stage table")
+except Exception as exc:
+    fail(f"crease height: could not run crease_height: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import afar_shadow
+
+    if afar_shadow.selftest(verbose=False) != 0:
+        fail("afar shadow: the afar selftest failed")
+    else:
+        ok("afar shadow: the V, the pleats, the singular line, and the projection")
+except Exception as exc:
+    fail(f"afar shadow: could not run afar_shadow: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import sampling_dual
+
+    if sampling_dual.selftest(verbose=False) != 0:
+        fail("sampling dual: the sampling selftest failed")
+    else:
+        ok("sampling dual: the alias, the Nyquist bound, the window, and the horizon")
+except Exception as exc:
+    fail(f"sampling dual: could not run sampling_dual: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import clock_law
+
+    if clock_law.selftest(verbose=False) != 0:
+        fail("clock law: the clock selftest failed")
+    else:
+        ok("clock law: surface gravity, the Euclidean period, and the k-law")
+except Exception as exc:
+    fail(f"clock law: could not run clock_law: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import orifice_cone
+
+    if orifice_cone.selftest(verbose=False) != 0:
+        fail("orifice cone: the orifice selftest failed")
+    else:
+        ok("orifice cone: the Euclidean cone, the tip, and the null horizon")
+except Exception as exc:
+    fail(f"orifice cone: could not run orifice_cone: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import unruh_thermometer
+
+    if unruh_thermometer.selftest(verbose=False) != 0:
+        fail("unruh thermometer: the unruh selftest failed")
+    else:
+        ok("unruh thermometer: acceleration, the Unruh period, and the equivalence split")
+except Exception as exc:
+    fail(f"unruh thermometer: could not run unruh_thermometer: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import wedge_entropy
+
+    if wedge_entropy.selftest(verbose=False) != 0:
+        fail("wedge entropy: the wedge selftest failed")
+    else:
+        ok("wedge entropy: the wedge, the modular flow, the area law, and the mode count")
+except Exception as exc:
+    fail(f"wedge entropy: could not run wedge_entropy: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import holographic_rt
+
+    if holographic_rt.selftest(verbose=False) != 0:
+        fail("holographic rt: the holography selftest failed")
+    else:
+        ok("holographic rt: the dimension count, the shared 1/4G_N, and the species scaling")
+except Exception as exc:
+    fail(f"holographic rt: could not run holographic_rt: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import wald_entropy
+
+    if wald_entropy.selftest(verbose=False) != 0:
+        fail("wald entropy: the wald selftest failed")
+    else:
+        ok("wald entropy: the Noether charge, the Einstein-Hilbert normalization, and f(R)")
+except Exception as exc:
+    fail(f"wald entropy: could not run wald_entropy: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import log_coefficient
+
+    if log_coefficient.selftest(verbose=False) != 0:
+        fail("log coefficient: the logarithm selftest failed")
+    else:
+        ok("log coefficient: the sign law, the scalar table, and the height")
+except Exception as exc:
+    fail(f"log coefficient: could not run log_coefficient: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import engineering_scale
+
+    if engineering_scale.selftest(verbose=False) != 0:
+        fail("engineering scale: the engineering selftest failed")
+    else:
+        ok("engineering scale: similitude, the square-cube law, and the closure")
+except Exception as exc:
+    fail(f"engineering scale: could not run engineering_scale: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import chart_loop
+
+    if chart_loop.selftest(verbose=False) != 0:
+        fail("chart loop: the chart selftest failed")
+    else:
+        ok("chart loop: the calendar, the chart, and the revision loop")
+except Exception as exc:
+    fail(f"chart loop: could not run chart_loop: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import seam_sheet
+
+    if seam_sheet.selftest(verbose=False) != 0:
+        fail("seam sheet: the seam sheet selftest failed")
+    else:
+        ok("seam sheet: the ledger's fields, root, evidence, and cover counts")
+except Exception as exc:
+    fail(f"seam sheet: could not run seam_sheet: {exc}")
+
+try:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import zenodo_record
+
+    if zenodo_record.selftest(verbose=False) != 0:
+        fail("zenodo record: the manifest selftest failed")
+    else:
+        ok("zenodo record: manifest, boundaries, and citations")
+except Exception as exc:
+    fail(f"zenodo record: could not run zenodo_record: {exc}")
+
+
 # ---------------------------------------------------------------- report
 
 for message in notes:

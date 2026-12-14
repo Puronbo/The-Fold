@@ -142,6 +142,27 @@ different equation. So "the trace is a coordinate" is exact in both places, whil
 is integral, therefore the Markoff conjecture follows" is the false friend — one symbol, `tr`, over
 two objects that share its invariance under conjugation and nothing else.
 
+## Checks
+
+`tools/closure_ladder.py` checks the lattice half with integer matrices rather than decimals.
+
+| check | result |
+|---|---|
+| five integer rotations | orders `1, 2, 3, 4, 6`; traces `2, −2, −1, 0, 1` |
+| dihedral group order | `2, 4, 6, 8, 12` |
+| every rotation is a product of two reflections | yes, for all five |
+| `2 cos(2π/n)` integer | `n = 1, 2, 3, 4, 6` only (checked to `n = 24`) |
+| irrational `α = π/√2` | no return in 20,000 folds; best residual `1.13 × 10⁻⁴` at `m = 19,601` |
+| rational `α = π/n` | return at `m = n`; largest residual before it exceeds `0.1` |
+
+The first three rows are integer arithmetic. The fourth is the numerical face of the trace
+enumeration, which is structural: a real `2 × 2` rotation has trace in `{−2, −1, 0, 1, 2}`, and each
+trace gives one of the five orders. That is why the restriction is not an extra lattice axiom in the
+Fold's reading: it is the integrality of the twist's own coordinate.
+
+The falsifier is an integer `2 × 2` matrix of finite order with a trace outside that set, or a
+periodic lattice carrying a rotation of order `5`, `8`, `10`, or `12`. Neither exists.
+
 ## What this does to the paper
 
 Nothing in section 4 has to be retracted: `(σ₂σ₁)⁴ = I` and `D₄` are correct. What has to be added

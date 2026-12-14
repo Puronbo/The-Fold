@@ -457,6 +457,14 @@ The first block is the V; the second is the pleats; the third is the singular se
 the fourth is the adjacent research. The numbers are floating-point confirmations of the formulas, not
 new measurements.
 
+`tools/afar_shadow.py` rebuilds the finite parts: the sheet fold and its quotient, the V's angle and
+length, the triangle wave and its blur, the three readings of the singular set, the scale check,
+Whitney's fold and its fibers, the sphere's apparent contour, the dihedral quotient, the 1-Lipschitz
+bound, the random-phase variance, the Airy scaling, the doublet criterion, and the homogenized density.
+It also checks the thirty rows of the table. The falsifier is a V whose vertex leaves the crease, a sheet
+fold that is not a retraction, a blur residual above its formula, a projection pair whose image is
+farther apart than its source, or a table row whose value is out of range.
+
 ## What this does and does not say
 
 - It **does** give the exact one-fold picture: the sheet fold is the quotient, the V's vertex is on the

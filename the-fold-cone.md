@@ -55,6 +55,14 @@ Volume agrees to the same order (`θ = 90°`: `2.09361` measured, `2.09440` exac
 anchors: `θ = 90°` gives `3πR²` (half a ball: `2πR²` of dome plus `πR²` of disc), and `θ = 180°`
 gives `4πR²`. Both match.
 
+`tools/cone_range.py` re-derives each formula at `θ = 30°, 45°, 60°, 90°, 120°, 150°, 180°`: `Ω`,
+`V`, `A`, `V/A`, the deficit `δ`, the mirror `δ(θ) = Ω(90° − θ)`, the meeting at `45°`, and the
+doubling chart `z(2θ) = 4z(1 − z)`. It also checks the overlap `max(0, −cos θ)`, the
+`5.06% → d = 2.281 r` inversion, the cap recovery, and on sampled points that a fold plane containing
+the axis fixes the sector, a tilted plane moves it, and the twist maps the sector to itself. The
+falsifier is an aperture where `Ω` from the two formulas disagrees, or a point of the sector that a
+fold plane containing the axis does not preserve.
+
 ## The intrinsic angle
 
 `Ω` is extrinsic: the solid angle the sector subtends. The lateral surface also carries an intrinsic

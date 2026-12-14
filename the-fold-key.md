@@ -769,7 +769,7 @@ test, since `n = 33` and `n = 65` are not cyclic and do reach it. See
 | Why is a cone's twist exactly zero? | its fold group is the planes through the axis; a turn about the axis is the identity on the body | cone |
 | What is left at the end? | the orbit space is a point; the invariant ring is constants | invariants, §9 |
 | How few operations preserve a chosen information? | one, iff `U(n)` is cyclic; the cost is the rank of the character's kernel | minimal-operations |
-| What is exact about the four date labels? | `mod 99` is format-invariant by even block lengths; the divisor count is not | date-numbers |
+| What is exact about the four date labels? | `mod 99` is a format-invariant checksum; the divisor count is not | date-numbers |
 | Does the fold preserve the cheapest information? | no: an even character costs at least one scale, and a faithful one is odd | minimal-operations |
 | Where does doubling reach the fold? | at `n ∣ 2^k + 1`, disjoint from the identity's `n ∣ 2^k − 1` | minimal-operations, lean |
 
